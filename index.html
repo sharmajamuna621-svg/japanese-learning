@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>日本語学習ハブ | Nihongo Asia Hub (100セット・JLPT N5〜N1)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --sakura: #e11d48;
+      --sakura-dark: #be123c;
+      --sakura-soft: #fff1f2;
+      --indigo: #4f46e5;
+      --indigo-soft: #eef2ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --n5: #16a34a; --n5-bg: #dcfce7;
+      --n4: #2563eb; --n4-bg: #dbeafe;
+      --n3: #d97706; --n3-bg: #fef3c7;
+      --n2: #9333ea; --n2-bg: #f3e8ff;
+      --n1: #e11d48; --n1-bg: #ffe4e6;
+      --radius: 16px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    body {
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 78px;
+    }
+
+    button, select, input { font-family: inherit; }
+    button { cursor: pointer; border: none; background: none; min-height: 40px; }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    /* Sticky Header */
+    .site-header {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 1px 8px rgba(15, 23, 42, 0.04);
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--sakura), #fb7185);
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(225, 29, 72, 0.25);
+    }
+    .brand-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .brand-title span { color: var(--sakura); }
+    .brand-sub {
+      font-size: 0.7rem;
+      color: var(--text-light);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lang-select {
+      background: var(--surface);
+      border: 1.5px solid #cbd5e1;
+      border-radius: 11px;
+      padding: 0 10px;
+      min-height: 38px;
+      max-width: 165px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+      outline: none;
+    }
+    @media (min-width: 480px) {
+      .lang-select { max-width: 215px; font-size: 0.84rem; }
+    }
+    .lang-select:focus { border-color: var(--sakura); box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.12); }
+
+    /* JLPT Level Bar */
+    .jlpt-bar {
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      padding: 7px 0;
+    }
+    .jlpt-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .jlpt-pills::-webkit-scrollbar { display: none; }
+    .jlpt-btn {
+      flex-shrink: 0;
+      min-height: 34px;
+      padding: 4px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      transition: all 0.18s;
+    }
+    .jlpt-btn.active-ALL { background: var(--text); color: #fff; border-color: var(--text); }
+    .jlpt-btn.active-N5 { background: var(--n5); color: #fff; border-color: var(--n5); }
+    .jlpt-btn.active-N4 { background: var(--n4); color: #fff; border-color: var(--n4); }
+    .jlpt-btn.active-N3 { background: var(--n3); color: #fff; border-color: var(--n3); }
+    .jlpt-btn.active-N2 { background: var(--n2); color: #fff; border-color: var(--n2); }
+    .jlpt-btn.active-N1 { background: var(--n1); color: #fff; border-color: var(--n1); }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .badge-N5 { background: var(--n5-bg); color: var(--n5); }
+    .badge-N4 { background: var(--n4-bg); color: var(--n4); }
+    .badge-N3 { background: var(--n3-bg); color: var(--n3); }
+    .badge-N2 { background: var(--n2-bg); color: var(--n2); }
+    .badge-N1 { background: var(--n1-bg); color: var(--n1); }
+    .badge-num { background: var(--surface-alt); color: var(--text-muted); }
+
+    /* Fixed Bottom Navigation (Mobile & Desktop App Style) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+    }
+    .bottom-nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 4px 6px calc(5px + env(safe-area-inset-bottom));
+      gap: 4px;
+    }
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 5px 2px;
+      min-height: 54px;
+      border-radius: 12px;
+      color: var(--text-light);
+      font-size: 0.68rem;
+      font-weight: 600;
+      transition: all 0.16s;
+    }
+    .nav-btn .n-icon { font-size: 1.15rem; line-height: 1.1; font-weight: 700; }
+    .nav-btn.active {
+      color: var(--sakura);
+      background: var(--sakura-soft);
+      font-weight: 700;
+    }
+
+    /* Main Content */
+    main { flex: 1; padding: 16px 0 28px; }
+    .section { display: none; animation: fadeIn 0.2s ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sec-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .sec-title { font-size: 1.25rem; font-weight: 700; color: var(--text); }
+    .sec-sub { font-size: 0.82rem; color: var(--text-light); margin-top: 2px; }
+
+    /* Cards & Buttons */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 8px 14px;
+      min-height: 40px;
+      border-radius: 11px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.16s;
+    }
+    .btn-primary { background: var(--sakura); color: #fff; box-shadow: 0 2px 8px rgba(225, 29, 72, 0.2); }
+    .btn-primary:hover { background: var(--sakura-dark); }
+    .btn-secondary { background: var(--surface); border: 1.5px solid #cbd5e1; color: var(--text); }
+    .btn-secondary:hover { background: var(--surface-alt); }
+    .btn-soft { background: var(--sakura-soft); color: var(--sakura); }
+    .btn-indigo { background: var(--indigo-soft); color: var(--indigo); }
+    .btn-done { background: var(--emerald-soft); color: var(--emerald); border: 1.5px solid #a7f3d0; }
+    .btn-done.is-done { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+
+    .input-field {
+      width: 100%;
+      padding: 9px 13px;
+      min-height: 42px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      background: var(--surface);
+      font-size: 0.86rem;
+      color: var(--text);
+      outline: none;
+    }
+    .input-field:focus { border-color: var(--sakura); }
+
+    /* Set Selector Strip (セット1〜セット10) */
+    .set-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 4px 0 10px;
+      margin-bottom: 6px;
+    }
+    .set-strip::-webkit-scrollbar { display: none; }
+    .set-pill {
+      flex-shrink: 0;
+      min-height: 34px;
+      padding: 4px 12px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text-muted);
+    }
+    .set-pill.active {
+      background: var(--sakura);
+      color: #fff;
+      border-color: var(--sakura);
+    }
+
+    /* Home Hero & Progress */
+    .hero-card {
+      background: linear-gradient(135deg, #fff1f2 0%, #eef2ff 100%);
+      border: 1px solid #fecdd3;
+      border-radius: 20px;
+      padding: 22px 16px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .hero-title { font-size: 1.35rem; font-weight: 700; line-height: 1.35; margin-bottom: 8px; }
+    .hero-desc { font-size: 0.86rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 14px; }
+
+    .progress-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (min-width: 640px) { .progress-grid { grid-template-columns: repeat(4, 1fr); } }
+    .prog-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+    .prog-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; }
+    .prog-bar-bg { height: 7px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; }
+    .prog-bar-fill { height: 100%; background: var(--sakura); border-radius: 999px; transition: width 0.3s ease; }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (min-width: 640px) { .quick-grid { grid-template-columns: repeat(4, 1fr); } }
+    .quick-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      box-shadow: var(--shadow);
+      transition: all 0.16s;
+    }
+    .quick-card:hover { border-color: var(--sakura); transform: translateY(-2px); }
+    .quick-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--sakura-soft);
+      color: var(--sakura);
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Kana Section */
+    .toggle-group {
+      display: inline-flex;
+      background: var(--surface-alt);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      gap: 4px;
+      width: 100%;
+    }
+    @media (min-width: 480px) { .toggle-group { width: auto; } }
+    .toggle-btn {
+      flex: 1;
+      padding: 6px 14px;
+      min-height: 36px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .toggle-btn.active { background: var(--surface); color: var(--sakura); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+
+    .kana-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+    }
+    .kana-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    @media (min-width: 640px) {
+      .kana-grid { gap: 10px; }
+      .kana-grid.cols-3 { grid-template-columns: repeat(6, 1fr); }
+    }
+    .kana-cell {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 4px;
+      min-height: 62px;
+      text-align: center;
+      transition: transform 0.12s, border-color 0.12s, background 0.12s;
+    }
+    .kana-cell:active { transform: scale(0.95); }
+    .kana-cell.tapped { border-color: #a7f3d0; background: #f0fdf4; }
+    .kana-cell:hover { border-color: var(--sakura); background: var(--sakura-soft); }
+    .kana-cell .ch { font-size: 1.35rem; font-weight: 700; display: block; color: var(--text); line-height: 1.25; }
+    .kana-cell .rm { font-size: 0.74rem; font-weight: 600; color: var(--sakura); }
+    .kana-empty { border: 1px dashed var(--border); border-radius: 12px; background: rgba(241,245,249,0.45); }
+
+    /* Grids for Vocab, Grammar, Reading */
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 680px) { .grid-2 { grid-template-columns: repeat(2, 1fr); } }
+
+    .vocab-word { font-size: 1.35rem; font-weight: 700; color: var(--text); line-height: 1.25; }
+    .vocab-reading { font-size: 0.8rem; color: var(--text-light); margin-top: 2px; }
+    .vocab-reading span { color: var(--sakura); font-weight: 600; }
+    .vocab-meaning { font-size: 0.92rem; font-weight: 700; color: var(--text); padding-top: 8px; border-top: 1px solid var(--surface-alt); margin-top: 8px; }
+    .vocab-ex {
+      font-size: 0.8rem;
+      background: var(--bg);
+      padding: 8px 10px;
+      border-radius: 10px;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Accordion Grammar Cards */
+    .gram-card { padding: 0; overflow: hidden; }
+    .gram-head {
+      width: 100%;
+      padding: 14px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+    }
+    .gram-body {
+      display: none;
+      padding: 0 15px 15px;
+      border-top: 1px solid var(--surface-alt);
+    }
+    .gram-card.open .gram-body { display: block; }
+    .gram-card.open .gram-arrow { transform: rotate(180deg); }
+    .gram-arrow { transition: transform 0.2s; font-size: 0.85rem; color: var(--text-light); }
+
+    /* Reading Cards */
+    .reading-passage {
+      font-size: 0.98rem;
+      line-height: 1.9;
+      background: var(--bg);
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin: 10px 0;
+    }
+    .reading-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+    .word-chip {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .reading-note {
+      display: none;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-size: 0.84rem;
+      color: var(--text);
+    }
+    .reading-note.show { display: block; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 82px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      z-index: 100;
+      display: none;
+      white-space: nowrap;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon">日</div>
+          <div style="min-width:0;">
+            <div class="brand-title">日本語<span>学習ハブ</span></div>
+            <div class="brand-sub" data-i18n="brandSub">各100セット • アジア17言語対応</div>
+          </div>
+        </div>
+
+        <select id="langSelect" class="lang-select" aria-label="言語選択">
+          <option value="ja" selected>🇯🇵 日本語 (Japanese)</option>
+          <option value="ne">🇳🇵 नेपाली (Nepali)</option>
+          <option value="en">🇬🇧 English</option>
+          <option value="hi">🇮🇳 हिन्दी (Hindi)</option>
+          <option value="vi">🇻🇳 Tiếng Việt</option>
+          <option value="id">🇮🇩 Bahasa Indonesia</option>
+          <option value="ko">🇰🇷 한국어</option>
+          <option value="zh">🇨🇳 中文</option>
+          <option value="th">🇹🇭 ภาษาไทย</option>
+          <option value="my">🇲🇲 မြန်မာဘာသာ</option>
+          <option value="tl">🇵🇭 Tagalog</option>
+          <option value="bn">🇧🇩 বাংলা</option>
+          <option value="si">🇱🇰 සිංහල</option>
+          <option value="ms">🇲🇾 Bahasa Melayu</option>
+          <option value="ur">🇵🇰 اردو</option>
+          <option value="km">🇰🇭 ភាសាខ្មែរ</option>
+          <option value="mn">🇲🇳 Монгол</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Global JLPT Level Filter Bar -->
+    <div class="jlpt-bar">
+      <div class="container">
+        <div class="jlpt-pills" id="jlptBar">
+          <button class="jlpt-btn active-ALL" data-level="ALL" data-i18n="lvlAll">すべて (100)</button>
+          <button class="jlpt-btn" data-level="N5">N5 (20)</button>
+          <button class="jlpt-btn" data-level="N4">N4 (20)</button>
+          <button class="jlpt-btn" data-level="N3">N3 (20)</button>
+          <button class="jlpt-btn" data-level="N2">N2 (20)</button>
+          <button class="jlpt-btn" data-level="N1">N1 (20)</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. HOME (ホーム) -->
+    <section id="sec-home" class="section active">
+      <div class="hero-card">
+        <h1 class="hero-title" data-i18n="heroTitle">毎日コツコツ学ぶ 日本語学習ハブ</h1>
+        <p class="hero-desc" data-i18n="heroDesc">
+          かな（104文字×2）、語彙100、文法100、読解100をJLPT N5〜N1まで網羅。スマートフォンでいつでも音声付きで学習できます。
+        </p>
+        <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="switchTab('kana')">あ <span data-i18n="startKana">かなを学ぶ</span></button>
+          <button class="btn btn-secondary" onclick="switchTab('vocab')">単 <span data-i18n="startVocab">語彙100を見る</span></button>
+        </div>
+      </div>
+
+      <h3 style="font-size:0.98rem; font-weight:700; margin-bottom:10px;" data-i18n="progTitle">学習の進捗</h3>
+      <div class="progress-grid">
+        <div class="prog-card">
+          <div class="prog-top"><span data-i18n="mKana">かな</span><span id="progKanaText">0 / 208</span></div>
+          <div class="prog-bar-bg"><div id="progKanaBar" class="prog-bar-fill" style="width:0%"></div></div>
+        </div>
+        <div class="prog-card">
+          <div class="prog-top"><span data-i18n="mVocab">語彙</span><span id="progVocabText">0 / 100</span></div>
+          <div class="prog-bar-bg"><div id="progVocabBar" class="prog-bar-fill" style="width:0%; background:var(--indigo)"></div></div>
+        </div>
+        <div class="prog-card">
+          <div class="prog-top"><span data-i18n="mGrammar">文法</span><span id="progGramText">0 / 100</span></div>
+          <div class="prog-bar-bg"><div id="progGramBar" class="prog-bar-fill" style="width:0%; background:#d97706"></div></div>
+        </div>
+        <div class="prog-card">
+          <div class="prog-top"><span data-i18n="mReading">読解</span><span id="progReadText">0 / 100</span></div>
+          <div class="prog-bar-bg"><div id="progReadBar" class="prog-bar-fill" style="width:0%; background:var(--emerald)"></div></div>
+        </div>
+      </div>
+
+      <h3 style="font-size:0.98rem; font-weight:700; margin-bottom:10px;" data-i18n="quickMenu">学習メニュー</h3>
+      <div class="quick-grid">
+        <button class="quick-card" onclick="switchTab('kana')">
+          <div class="quick-icon">あ</div>
+          <div style="font-weight:700; font-size:0.94rem;" data-i18n="qKanaTitle">かな</div>
+          <span class="badge badge-num">104文字 × 2</span>
+        </button>
+        <button class="quick-card" onclick="switchTab('vocab')">
+          <div class="quick-icon" style="background:var(--indigo-soft); color:var(--indigo);">単</div>
+          <div style="font-weight:700; font-size:0.94rem;" data-i18n="qVocabTitle">語彙（N5〜N1）</div>
+          <span class="badge badge-num">100セット</span>
+        </button>
+        <button class="quick-card" onclick="switchTab('grammar')">
+          <div class="quick-icon" style="background:#fef3c7; color:#d97706;">文</div>
+          <div style="font-weight:700; font-size:0.94rem;" data-i18n="qGramTitle">文法（N5〜N1）</div>
+          <span class="badge badge-num">100セット</span>
+        </button>
+        <button class="quick-card" onclick="switchTab('reading')">
+          <div class="quick-icon" style="background:var(--emerald-soft); color:var(--emerald);">読</div>
+          <div style="font-weight:700; font-size:0.94rem;" data-i18n="qReadTitle">読解（N5〜N1）</div>
+          <span class="badge badge-num">100セット</span>
+        </button>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:0.95rem; font-weight:700; margin-bottom:6px;">💡 <span data-i18n="tipsTitle">毎日の学習のコツ</span></h3>
+        <p style="font-size:0.84rem; color:var(--text-muted);" data-i18n="tipsBody">
+          1日1セット（10問分）を目安に、音声を聞いて声に出しながら練習しましょう。「覚えた」「読んだ」ボタンを使うと進捗が自動で保存されます。
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. KANA (かな - 104 Hiragana + 104 Katakana) -->
+    <section id="sec-kana" class="section">
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title" data-i18n="kanaTitle">ひらがな・カタカナ（各104文字）</h2>
+          <p class="sec-sub" data-i18n="kanaSub">文字をタップすると日本語の発音が再生されます。</p>
+        </div>
+        <div class="toggle-group">
+          <button id="btnHira" class="toggle-btn active">ひらがな (104)</button>
+          <button id="btnKata" class="toggle-btn">カタカナ (104)</button>
+        </div>
+      </div>
+
+      <div class="set-strip" id="kanaCatStrip">
+        <button class="set-pill active" data-kcat="seion">清音 (46)</button>
+        <button class="set-pill" data-kcat="dakuon">濁音・半濁音 (25)</button>
+        <button class="set-pill" data-kcat="yoon">拗音 (33)</button>
+      </div>
+
+      <div id="kanaGrid" class="kana-grid"></div>
+    </section>
+
+    <!-- 3. VOCABULARY (語彙 - 100 items) -->
+    <section id="sec-vocab" class="section">
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title" data-i18n="vocabTitle">語彙（100セット）</h2>
+          <p class="sec-sub" data-i18n="vocabSub">セット別・JLPTレベル別に検索と音声練習ができます。</p>
+        </div>
+        <div style="width:100%; max-width:280px;">
+          <input id="vocabSearch" class="input-field" type="text" data-i18n-placeholder="searchPlaceholder" placeholder="単語・読み・意味を検索..." />
+        </div>
+      </div>
+      <div class="set-strip" id="vocabSetStrip"></div>
+      <div id="vocabGrid" class="grid-2"></div>
+    </section>
+
+    <!-- 4. GRAMMAR (文法 - 100 patterns) -->
+    <section id="sec-grammar" class="section">
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title" data-i18n="grammarTitle">文法（100セット）</h2>
+          <p class="sec-sub" data-i18n="grammarSub">カードをタップすると接続・解説・例文が開きます。</p>
+        </div>
+        <div style="width:100%; max-width:280px;">
+          <input id="gramSearch" class="input-field" type="text" data-i18n-placeholder="searchPlaceholder" placeholder="文型・解説を検索..." />
+        </div>
+      </div>
+      <div class="set-strip" id="gramSetStrip"></div>
+      <div id="grammarGrid" class="grid-2"></div>
+    </section>
+
+    <!-- 5. READING (読解 - 100 passages) -->
+    <section id="sec-reading" class="section">
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title" data-i18n="readingTitle">読解（100セット）</h2>
+          <p class="sec-sub" data-i18n="readingSub">音声読み上げ（ふつう／ゆっくり）と解説付きで読解力を養います。</p>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; width:100%; max-width:340px;">
+          <input id="readSearch" class="input-field" type="text" data-i18n-placeholder="searchPlaceholder" placeholder="タイトル・本文を検索..." />
+          <button id="speedToggleBtn" class="btn btn-indigo" style="flex-shrink:0; white-space:nowrap;">速度: ふつう</button>
+        </div>
+      </div>
+      <div class="set-strip" id="readSetStrip"></div>
+      <div id="readingList" style="display:flex; flex-direction:column; gap:12px;"></div>
+    </section>
+
+  </main>
+
+  <!-- Fixed 5-Tab Bottom Navigation -->
+  <nav class="bottom-nav" id="bottomNav">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn active" data-tab="home"><span class="n-icon">🏠</span><span data-i18n="mHome">ホーム</span></button>
+      <button class="nav-btn" data-tab="kana"><span class="n-icon">あ</span><span data-i18n="mKana">かな</span></button>
+      <button class="nav-btn" data-tab="vocab"><span class="n-icon">単</span><span data-i18n="mVocab">語彙</span></button>
+      <button class="nav-btn" data-tab="grammar"><span class="n-icon">文</span><span data-i18n="mGrammar">文法</span></button>
+      <button class="nav-btn" data-tab="reading"><span class="n-icon">読</span><span data-i18n="mReading">読解</span></button>
+    </div>
+  </nav>
+
+  <script>
+    // =========================================================================
+    // 1. 17 ASIAN LANGUAGES UI TRANSLATIONS (JAPANESE DEFAULT)
+    // =========================================================================
+    const I18N = {
+      ja: {
+        brandSub:"各100セット • アジア17言語対応", lvlAll:"すべて (100)",
+        mHome:"ホーム", mKana:"かな", mVocab:"語彙", mGrammar:"文法", mReading:"読解",
+        heroTitle:"毎日コツコツ学ぶ 日本語学習ハブ",
+        heroDesc:"かな（104文字×2）、語彙100、文法100、読解100をJLPT N5〜N1まで網羅。スマートフォンでいつでも音声付きで学習できます。",
+        startKana:"かなを学ぶ", startVocab:"語彙100を見る", progTitle:"学習の進捗", quickMenu:"学習メニュー",
+        qKanaTitle:"かな", qVocabTitle:"語彙（N5〜N1）", qGramTitle:"文法（N5〜N1）", qReadTitle:"読解（N5〜N1）",
+        tipsTitle:"毎日の学習のコツ", tipsBody:"1日1セット（10項目）を目安に、音声を聞いて声に出しながら練習しましょう。「覚えた」「読んだ」ボタンを使うと進捗が自動で保存されます。",
+        kanaTitle:"ひらがな・カタカナ（各104文字）", kanaSub:"文字をタップすると日本語の発音が再生されます。",
+        vocabTitle:"語彙（100セット）", vocabSub:"セット別・JLPTレベル別に検索と音声練習ができます。",
+        grammarTitle:"文法（100セット）", grammarSub:"カードをタップすると接続・解説・例文が開きます。",
+        readingTitle:"読解（100セット）", readingSub:"音声読み上げ（ふつう／ゆっくり）と解説付きで読解力を養います。",
+        searchPlaceholder:"キーワードを検索...", learned:"覚えた", readDone:"読んだ",
+        listen:"音声", stop:"停止", showNote:"解説・訳を見る", setAll:"全セット"
+      },
+      ne: {
+        brandSub:"प्रत्येक १०० सेट • १७ एसियाली भाषा", lvlAll:"सबै (100)",
+        mHome:"गृह", mKana:"काना", mVocab:"शब्द", mGrammar:"व्याकरण", mReading:"पठन",
+        heroTitle:"दैनिक अभ्यासका लागि जापानी भाषा हब",
+        heroDesc:"काना (१०४×२), शब्दभण्डार १००, व्याकरण १०० र पठन १०० — JLPT N5 देखि N1 सम्म स्मार्टफोनमै अडियो सहित सिक्नुहोस्।",
+        startKana:"काना सिक्नुहोस्", startVocab:"१०० शब्द हेर्नुहोस्", progTitle:"अध्ययन प्रगति", quickMenu:"अध्ययन मेनु",
+        qKanaTitle:"काना", qVocabTitle:"शब्दभण्डार (N5–N1)", qGramTitle:"व्याकरण (N5–N1)", qReadTitle:"पठन (N5–N1)",
+        tipsTitle:"दैनिक अध्ययन टिप्स", tipsBody:"हरेक दिन १ सेट (१० वटा) सुन्दै र बोल्दै अभ्यास गर्नुहोस्। 'सिकें' वा 'पढें' बटन थिच्दा प्रगति आफैं सेभ हुन्छ।",
+        kanaTitle:"हिरागाना र काताकाना (१०४ अक्षर)", kanaSub:"उच्चारण सुन्न अक्षरमा ट्याप गर्नुहोस्।",
+        vocabTitle:"शब्दभण्डार (१०० सेट)", vocabSub:"सेट वा JLPT तह अनुसार खोज्नुहोस् र सुन्नुहोस्।",
+        grammarTitle:"व्याकरण (१०० सेट)", grammarSub:"कार्डमा ट्याप गरी नियम र उदाहरण हेर्नुहोस्।",
+        readingTitle:"पठन अभ्यास (१०० सेट)", readingSub:"अडियो वाचन (सामान्य / बिस्तारै) र व्याख्या सहित।",
+        searchPlaceholder:"खोज्नुहोस्...", learned:"सिकें", readDone:"पढें",
+        listen:"सुन्नुहोस्", stop:"रोक्नुहोस्", showNote:"व्याख्या / नेपाली अर्थ", setAll:"सबै सेट"
+      },
+      en: {
+        brandSub:"100 Sets Each • 17 Asian Languages", lvlAll:"All (100)",
+        mHome:"Home", mKana:"Kana", mVocab:"Vocab", mGrammar:"Grammar", mReading:"Reading",
+        heroTitle:"Nihongo Asia Hub — Daily Japanese Study",
+        heroDesc:"Master 104×2 Kana, 100 Vocabulary, 100 Grammar patterns, and 100 Reading passages from JLPT N5 to N1 with audio.",
+        startKana:"Learn Kana", startVocab:"100 Vocabulary", progTitle:"Study Progress", quickMenu:"Study Menu",
+        qKanaTitle:"Kana", qVocabTitle:"Vocabulary (N5–N1)", qGramTitle:"Grammar (N5–N1)", qReadTitle:"Reading (N5–N1)",
+        tipsTitle:"Daily Study Tip", tipsBody:"Aim for 1 set (10 items) per day. Tap the audio button to shadow native pronunciation and mark items as learned to save progress.",
+        kanaTitle:"Hiragana & Katakana (104 Each)", kanaSub:"Tap any character to hear its Japanese pronunciation.",
+        vocabTitle:"Vocabulary (100 Items)", vocabSub:"Browse by set or JLPT level with instant search and audio.",
+        grammarTitle:"Grammar (100 Patterns)", grammarSub:"Tap any card to expand connection rules, notes, and examples.",
+        readingTitle:"Reading (100 Passages)", readingSub:"Practice reading with normal/slow audio playback and notes.",
+        searchPlaceholder:"Search keywords...", learned:"Learned", readDone:"Read",
+        listen:"Listen", stop:"Stop", showNote:"Notes / Translation", setAll:"All Sets"
+      },
+      hi: { brandSub:"प्रत्येक 100 सेट • 17 एशियाई भाषाएँ", lvlAll:"सभी (100)", mHome:"होम", mKana:"काना", mVocab:"शब्द", mGrammar:"व्याकरण", mReading:"पठन", heroTitle:"जापानी भाषा हब (JLPT N5–N1)", learned:"सीखा", readDone:"पढ़ा", listen:"सुनें", showNote:"अर्थ / व्याख्या", setAll:"सभी सेट" },
+      vi: { brandSub:"100 bộ mỗi mục • 17 ngôn ngữ", lvlAll:"Tất cả (100)", mHome:"Trang chủ", mKana:"Kana", mVocab:"Từ vựng", mGrammar:"Ngữ pháp", mReading:"Đọc hiểu", heroTitle:"Học Tiếng Nhật Mỗi Ngày", learned:"Đã thuộc", readDone:"Đã đọc", listen:"Nghe", showNote:"Giải thích / Dịch", setAll:"Tất cả" },
+      id: { brandSub:"100 Set • 17 Bahasa Asia", lvlAll:"Semua (100)", mHome:"Beranda", mKana:"Kana", mVocab:"Kosakata", mGrammar:"Tata Bahasa", mReading:"Bacaan", heroTitle:"Belajar Bahasa Jepang Harian", learned:"Hafal", readDone:"Dibaca", listen:"Dengar", showNote:"Penjelasan / Arti", setAll:"Semua Set" },
+      ko: { brandSub:"각 100세트 • 아시아 17개 언어", lvlAll:"전체 (100)", mHome:"홈", mKana:"가나", mVocab:"어휘", mGrammar:"문법", mReading:"독해", heroTitle:"매일 배우는 일본어 학습 허브", learned:"암기함", readDone:"읽음", listen:"듣기", showNote:"해설・번역 보기", setAll:"전체 세트" },
+      zh: { brandSub:"每项100套 • 亚洲17种语言", lvlAll:"全部 (100)", mHome:"首页", mKana:"假名", mVocab:"词汇", mGrammar:"语法", mReading:"阅读", heroTitle:"每日轻松学日语中心", learned:"已掌握", readDone:"已读", listen:"朗读", showNote:"查看解说・翻译", setAll:"全部" },
+      th: { brandSub:"100 ชุดทุกหมวด • 17 ภาษา", lvlAll:"ทั้งหมด (100)", mHome:"หน้าแรก", mKana:"คานะ", mVocab:"คำศัพท์", mGrammar:"ไวยากรณ์", mReading:"การอ่าน", heroTitle:"ศูนย์การเรียนรู้ภาษาญี่ปุ่น", learned:"จำได้แล้ว", readDone:"อ่านแล้ว", listen:"ฟัง", showNote:"ดูคำอธิบาย", setAll:"ทุกชุด" },
+      my: { brandSub:"၁၀၀ စုံ • အာရှ ၁၇ ဘာသာ", lvlAll:"အားလုံး", mHome:"ပင်မ", mKana:"ကာနာ", mVocab:"ဝေါဟာရ", mGrammar:"သဒ္ဒါ", mReading:"အဖတ်", learned:"မှတ်မိပြီ", readDone:"ဖတ်ပြီး", listen:"နားထောင်", showNote:"ရှင်းလင်းချက်" },
+      tl: { brandSub:"100 Set • 17 Wikang Asyano", lvlAll:"Lahat (100)", mHome:"Home", mKana:"Kana", mVocab:"Salita", mGrammar:"Gramatika", mReading:"Pagbasa", learned:"Natutunan", readDone:"Nabasa", listen:"Pakinggan", showNote:"Paliwanag" },
+      bn: { brandSub:"১০০ সেট • ১৭টি এশীয় ভাষা", lvlAll:"সব (100)", mHome:"হোম", mKana:"কানা", mVocab:"শব্দ", mGrammar:"ব্যাকরণ", mReading:"পঠন", learned:"শিখেছি", readDone:"পড়েছি", listen:"শুনুন", showNote:"ব্যাখ্যা দেখুন" },
+      si: { brandSub:"කට්ටල 100 • භාෂා 17", lvlAll:"සියල්ල", mHome:"මුල්", mKana:"කනා", mVocab:"වචන", mGrammar:"ව්‍යාකරණ", mReading:"කියවීම", learned:"ඉගෙන ගත්තා", readDone:"කියෙව්වා", listen:"අසන්න", showNote:"විස්තරය" },
+      ms: { brandSub:"100 Set • 17 Bahasa Asia", lvlAll:"Semua (100)", mHome:"Utama", mKana:"Kana", mVocab:"Kata", mGrammar:"Tatabahasa", mReading:"Bacaan", learned:"Hafal", readDone:"Dibaca", listen:"Dengar", showNote:"Penerangan" },
+      ur: { brandSub:"100 سیٹ • 17 ایشیائی زبانیں", lvlAll:"سب (100)", mHome:"ہوم", mKana:"کانا", mVocab:"الفاظ", mGrammar:"گرامر", mReading:"پڑھائی", learned:"سیکھ لیا", readDone:"پڑھ لیا", listen:"سنیں", showNote:"وضاحت" },
+      km: { brandSub:"១០០ ឈុត • ភាសាអាស៊ី ១៧", lvlAll:"ទាំងអស់", mHome:"ដើម", mKana:"កាណា", mVocab:"ពាក្យ", mGrammar:"វេយ្យាករណ៍", mReading:"អាន", learned:"ចេះហើយ", readDone:"បានអាន", listen:"ស្តាប់", showNote:"ការពន្យល់" },
+      mn: { brandSub:"100 багц • Азийн 17 хэл", lvlAll:"Бүгд (100)", mHome:"Нүүр", mKana:"Кана", mVocab:"Үг", mGrammar:"Дүрэм", mReading:"Уншлага", learned:"Цээжилсэн", readDone:"Уншсан", listen:"Сонсох", showNote:"Тайлбар" }
+    };
+
+    let currentLang = 'ja';
+    let currentLevel = 'ALL';
+    let vocabSet = 0, gramSet = 0, readSet = 0; // 0 = All Sets, 1..10 = Set 1..10
+    let readRate = 1.0;
+
+    // Progress Persistence
+    const STORAGE_KEY = 'nihongo_hub_100_v1';
+    let progress = { kana: {}, vocab: {}, gram: {}, read: {} };
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved && saved.vocab) progress = saved;
+    } catch (e) {}
+
+    function saveProgress() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (e) {}
+      updateProgressUI();
+    }
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.ja[key] || key;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.remove('show'), 1800);
+    }
+
+    function speakJP(text, rate = 0.95) {
+      if (!('speechSynthesis' in window)) { showToast('音声非対応のブラウザです'); return; }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ja-JP';
+      u.rate = rate;
+      window.speechSynthesis.speak(u);
+    }
+
+    // =========================================================================
+    // 2. KANA DATA (46 清音 + 25 濁音・半濁音 + 33 拗音 = 104 EACH)
+    // =========================================================================
+    const KANA_SEION = [
+      ['あ','ア','a'],['い','イ','i'],['う','ウ','u'],['え','エ','e'],['お','オ','o'],
+      ['か','カ','ka'],['き','キ','ki'],['く','ク','ku'],['け','ケ','ke'],['こ','コ','ko'],
+      ['さ','サ','sa'],['し','シ','shi'],['す','ス','su'],['せ','セ','se'],['そ','ソ','so'],
+      ['た','タ','ta'],['ち','チ','chi'],['つ','ツ','tsu'],['て','テ','te'],['と','ト','to'],
+      ['な','ナ','na'],['に','ニ','ni'],['ぬ','ヌ','nu'],['ね','ネ','ne'],['の','ノ','no'],
+      ['は','ハ','ha'],['ひ','ヒ','hi'],['ふ','フ','fu'],['へ','ヘ','he'],['ほ','ホ','ho'],
+      ['ま','マ','ma'],['み','ミ','mi'],['む','ム','mu'],['め','メ','me'],['も','モ','mo'],
+      ['や','ヤ','ya'],['','',''],['ゆ','ユ','yu'],['','',''],['よ','ヨ','yo'],
+      ['ら','ラ','ra'],['り','リ','ri'],['る','ル','ru'],['れ','レ','re'],['ろ','ロ','ro'],
+      ['わ','ワ','wa'],['','',''],['を','ヲ','wo'],['','',''],['ん','ン','n']
+    ];
+    const KANA_DAKUON = [
+      ['が','ガ','ga'],['ぎ','ギ','gi'],['ぐ','グ','gu'],['げ','ゲ','ge'],['ご','ゴ','go'],
+      ['ざ','ザ','za'],['じ','ジ','ji'],['ず','ズ','zu'],['ぜ','ゼ','ze'],['ぞ','ゾ','zo'],
+      ['だ','ダ','da'],['ぢ','ヂ','ji'],['づ','ヅ','zu'],['で','デ','de'],['ど','ド','do'],
+      ['ば','バ','ba'],['び','ビ','bi'],['ぶ','ブ','bu'],['べ','ベ','be'],['ぼ','ボ','bo'],
+      ['ぱ','パ','pa'],['ぴ','ピ','pi'],['ぷ','プ','pu'],['ぺ','ペ','pe'],['ぽ','ポ','po']
+    ];
+    const KANA_YOON = [
+      ['きゃ','キャ','kya'],['きゅ','キュ','kyu'],['きょ','キョ','kyo'],
+      ['しゃ','シャ','sha'],['しゅ','シュ','shu'],['しょ','ショ','sho'],
+      ['ちゃ','チャ','cha'],['ちゅ','チュ','chu'],['ちょ','チョ','cho'],
+      ['にゃ','ニャ','nya'],['にゅ','ニュ','nyu'],['にょ','ニョ','nyo'],
+      ['ひゃ','ヒャ','hya'],['ひゅ','ヒュ','hyu'],['ひょ','ヒョ','hyo'],
+      ['みゃ','ミャ','mya'],['みゅ','ミュ','myu'],['みょ','ミョ','myo'],
+      ['りゃ','リャ','rya'],['りゅ','リュ','ryu'],['りょ','リョ','ryo'],
+      ['ぎゃ','ギャ','gya'],['ぎゅ','ギュ','gyu'],['ぎょ','ギョ','gyo'],
+      ['じゃ','ジャ','ja'],['じゅ','ジュ','ju'],['じょ','ジョ','jo'],
+      ['びゃ','ビャ','bya'],['びゅ','ビュ','byu'],['びょ','ビョ','byo'],
+      ['ぴゃ','ピャ','pya'],['ぴゅ','ピュ','pyu'],['ぴょ','ピョ','pyo']
+    ];
+
+    // =========================================================================
+    // 3. 100 REAL VOCABULARY ITEMS (20 N5, 20 N4, 20 N3, 20 N2, 20 N1)
+    // Format: [level, word, reading, romaji, jaDef, enDef, neDef, exampleJP]
+    // =========================================================================
+    const VOCAB_DATA = [
+      // N5 (1-20)
+      ['N5','学校','がっこう','gakkou','勉強するところ','School','विद्यालय','毎日学校へ行きます。'],
+      ['N5','先生','せんせい','sensei','教える人','Teacher','शिक्षक','田中先生は優しいです。'],
+      ['N5','学生','がくせい','gakusei','学校で学ぶ人','Student','विद्यार्थी','わたしは大学生です。'],
+      ['N5','友達','ともだち','tomodachi','親しい人','Friend','साथी','友達と映画を見ます。'],
+      ['N5','家族','かぞく','kazoku','一緒に暮らす親族','Family','परिवार','家族は四人です。'],
+      ['N5','水','みず','mizu','飲む液体','Water','पानी','冷たい水をください。'],
+      ['N5','ご飯','ごはん','gohan','お米・食事','Rice / Meal','भात / खाना','朝ご飯を食べました。'],
+      ['N5','お茶','おちゃ','ocha','日本の飲み物','Green tea','चिया','日本のお茶が好きです。'],
+      ['N5','駅','えき','eki','電車が止まる所','Station','स्टेशन','駅はここから近いです。'],
+      ['N5','電車','でんしゃ','densha','電気で走る列車','Train','रेल','電車で会社へ行きます。'],
+      ['N5','時間','じかん','jikan','時の長さ','Time','समय','今は時間がありません。'],
+      ['N5','今日','きょう','kyou','この日','Today','आज','今日はいい天気です。'],
+      ['N5','明日','あした','ashita','次の日','Tomorrow','भोलि','明日また会いましょう。'],
+      ['N5','食べる','たべる','taberu','口に入れて栄養をとる','To eat','खानु','寿司を食べたいです。'],
+      ['N5','飲む','のむ','nomu','液体を口に入れる','To drink','पिउनु','毎朝コーヒーを飲みます。'],
+      ['N5','行く','いく','iku','目的地へ移動する','To go','जानु','週末に東京へ行きます。'],
+      ['N5','見る','みる','miru','目でとらえる','To see / watch','हेर्नु','夜にテレビを見ます。'],
+      ['N5','大きい','おおきい','ookii','サイズや規模が広い','Big / Large','ठूलो','この公園は大きいです。'],
+      ['N5','新しい','あたらしい','atarashii','古くない・できたて','New','नयाँ','新しい靴を買いました。'],
+      ['N5','美味しい','おいしい','oishii','味がとても良い','Delicious','मिठो','このラーメンは美味しいです。'],
+      // N4 (21-40)
+      ['N4','経験','けいけん','keiken','実際に見聞きしたこと','Experience','अनुभव','いい経験になりました。'],
+      ['N4','準備','じゅんび','junbi','前もって整えること','Preparation','तयारी','旅行の準備をします。'],
+      ['N4','約束','やくそく','yakusoku','人と決めること','Promise / Appointment','वाचा / भेटघाट','友達と約束があります。'],
+      ['N4','習慣','しゅうかん','shuukan','毎日繰り返すこと','Habit / Custom','बानी / चलन','早起きの習慣があります。'],
+      ['N4','交通','こうつう','koutsuu','電車や車などの移動','Traffic / Transport','यातायात','東京は交通が便利です。'],
+      ['N4','説明','せつめい','setsumei','分かりやすく話すこと','Explanation','व्याख्या','もう一度説明してください。'],
+      ['N4','質問','しつもん','shitsumon','分からないことを聞く','Question','प्रश्न','質問がありますか。'],
+      ['N4','計画','けいかく','keikaku','これからの手順','Plan','योजना','夏休みの計画を立てます。'],
+      ['N4','予約','よやく','yoyaku','前もって申し込むこと','Reservation','बुकिङ','ホテルを予約しました。'],
+      ['N4','趣味','しゅみ','shumi','楽しみで行うこと','Hobby','रुचि','わたしの趣味は写真です。'],
+      ['N4','調べる','しらべる','shiraberu','探して確認する','To look up','खोज्नु','辞書で意味を調べます。'],
+      ['N4','届ける','とどける','todokeru','相手のもとへ送る','To deliver','पुर्‍याउनु','荷物を家まで届けます。'],
+      ['N4','続ける','つづける','tsuzukeru','やめずに進める','To continue','निरन्तरता दिनु','日本語の勉強を続けます。'],
+      ['N4','決める','きめる','kimeru','はっきり選ぶ','To decide','निर्णय गर्नु','将来の夢を決めました。'],
+      ['N4','集める','あつめる','atsumeru','一か所にまとめる','To collect','जम्मा गर्नु','切手を集めています。'],
+      ['N4','複雑','ふくざつ','fukuzatsu','入り組んでいる様子','Complicated','जटिल','この問題は複雑です。'],
+      ['N4','必要','ひつよう','hitsuyou','なくてはならないこと','Necessary','आवश्यक','パスポートが必要です。'],
+      ['N4','丁寧','ていねい','teinei','礼儀正しく細かい様子','Polite / Careful','विनम्र','丁寧に字を書きます。'],
+      ['N4','安心','あんしん','anshin','心配がなくなること','Relief','ढुक्क','それを聞いて安心しました。'],
+      ['N4','特別','とくべつ','tokubetsu','普通と違うこと','Special','विशेष','今日は特別な日です。'],
+      // N3 (41-60)
+      ['N3','影響','えいきょう','eikyou','他に変化を起こすこと','Influence / Impact','प्रभाव','天気が予定に影響しました。'],
+      ['N3','解決','かいけつ','kaiketsu','問題を処理すること','Solution','समाधान','問題を解決できました。'],
+      ['N3','環境','かんきょう','kankyou','周囲の状況・自然','Environment','वातावरण','環境を守ることが大切です。'],
+      ['N3','確認','かくにん','kakunin','間違いがないか確かめる','Confirmation','पुष्टि','メールを確認してください。'],
+      ['N3','機会','きかい','kikai','ちょうどよいチャンス','Opportunity','अवसर','話す機会が増えました。'],
+      ['N3','結果','けっか','kekka','行動から生じた結末','Result','नतिजा','試験の結果が出ました。'],
+      ['N3','状況','じょうきょう','joukyou','その時の様子','Situation','अवस्था','現在の状況を報告します。'],
+      ['N3','責任','せきにん','sekinin','果たすべき義務','Responsibility','जिम्मेवारी','仕事に責任を持ちます。'],
+      ['N3','比較','ひかく','hikaku','二つ以上を比べること','Comparison','तुलना','二つの案を比較します。'],
+      ['N3','表現','ひょうげん','hyougen','考えを言葉で表すこと','Expression','अभिव्यक्ति','自然な表現を学びます。'],
+      ['N3','増やす','ふやす','fuyasu','数や量を多くする','To increase','बढाउनु','語彙を増やしたいです。'],
+      ['N3','避ける','さける','sakeru','出会わないようにする','To avoid','बच्नु','混雑を避けて出発します。'],
+      ['N3','認める','みとめる','mitomeru','正しいと受け入れる','To admit','स्वीकार गर्नु','自分のミスを認めました。'],
+      ['N3','参加','さんか','sanka','行事や会に加わること','Participation','सहभागिता','交流会に参加しました。'],
+      ['N3','協力','きょうりょく','kyouryoku','力を合わせること','Cooperation','सहयोग','みんなで協力しましょう。'],
+      ['N3','具体的','ぐたいてき','gutaiteki','はっきりした内容','Concrete / Specific','ठोस / स्पष्ट','具体的な例を挙げてください。'],
+      ['N3','積極的','せっきょくてき','sekkyokuteki','進んで取り組む様子','Proactive','सक्रिय','積極的に質問します。'],
+      ['N3','快適','かいてき','kaiteki','過ごしやすく心地よい','Comfortable','आरामदायी','ここは快適な部屋です。'],
+      ['N3','印象','いんしょう','inshou','心に残った感じ','Impression','छाप / प्रभाव','第一印象がとても良いです。'],
+      ['N3','情報','じょうほう','jouhou','知らせやデータ','Information','जानकारी','最新の情報を集めます。'],
+      // N2 (61-80)
+      ['N2','維持','いじ','iji','今の状態を保ち続ける','Maintenance','कायम राख्नु','健康を維持するため運動します。'],
+      ['N2','改善','かいぜん','kaizen','悪い点をより良くする','Improvement','सुधार','サービスの質を改善しました。'],
+      ['N2','傾向','けいこう','keikou','そちらへ向かう流れ','Tendency / Trend','प्रवृत्ति','若者の間でその傾向が強いです。'],
+      ['N2','根拠','こんきょ','konkyo','判断の土台となる理由','Basis / Grounds','आधार / प्रमाण','明確な根拠を示してください。'],
+      ['N2','採用','さいよう','saiyou','案や人を正式に選ぶ','Adoption / Hiring','भर्ना / छनोट','新しい企画が採用されました。'],
+      ['N2','指摘','してき','shiteki','大切な点や誤りを示す','Pointing out','औंल्याउनु','誤りを指摘してくれました。'],
+      ['N2','実施','じっし','jisshi','計画を実際に行うこと','Implementation','कार्यान्वयन','来月アンケートを実施します。'],
+      ['N2','促進','そくしん','sokushin','進みを速めること','Promotion','प्रवर्द्धन','国際交流を促進します。'],
+      ['N2','対応','たいおう','taiou','状況に合わせて処理する','Response / Handling','प्रतिक्रिया','迅速に対応していただきました。'],
+      ['N2','把握','はあく','haaku','内容をしっかり理解する','Grasp / Comprehension','बुझाइ','全体の流れを把握しました。'],
+      ['N2','補う','おぎなう','oginau','足りない部分を埋める','To supplement','पूरा गर्नु','不足している知識を補います。'],
+      ['N2','伴う','ともなう','tomonau','一緒に起こる・連れる','To accompany','साथमा आउनु','変化にはリスクが伴います。'],
+      ['N2','克服','こくふく','kokufuku','困難や弱点に打ち勝つ','Overcoming','विजय प्राप्त गर्नु','弱点を克服しました。'],
+      ['N2','顕著','けんちょ','kencho','はっきり目立って現れる','Remarkable','उल्लेखनीय','顕著な成果が現れました。'],
+      ['N2','不可欠','ふかけつ','fukaketsu','欠かすことができない','Indispensable','अपरिहार्य','協力が不可欠です。'],
+      ['N2','円滑','えんかつ','enkatsu','滞りなくスムーズな様子','Smooth','सहज / सुचारु','会議が円滑に進みました。'],
+      ['N2','効率','こうりつ','kouritsu','時間に対する成果の割合','Efficiency','दक्षता','作業の効率を上げます。'],
+      ['N2','普及','ふきゅう','fukyuu','広く世間に広まること','Spread / Diffusion','विस्तार','スマホが急速に普及した。'],
+      ['N2','検討','けんとう','kentou','よく調べて考えること','Consideration','विचार-विमर्श','予算について検討します。'],
+      ['N2','発揮','はっき','hakki','持つ力を十分に出す','Demonstration','प्रदर्शन','本番で実力を発揮した。'],
+      // N1 (81-100)
+      ['N1','網羅','もうら','moura','漏れなくすべて取り入れる','Comprehensive coverage','समग्र समावेश','試験範囲を完全に網羅した。'],
+      ['N1','打開','だかい','dakai','行き詰まりを切り開く','Breakthrough','निकास','現状を打開する策を探る。'],
+      ['N1','醸成','じょうせい','jousei','雰囲気を少しずつ作る','Fostering','विकास / सिर्जना','信頼関係を醸成する。'],
+      ['N1','刷新','さっしん','sasshin','古い制度を新しくする','Complete renewal','नवीकरण','組織体制を刷新した。'],
+      ['N1','凌駕','りょうが','ryouga','他をはるかに上回る','Surpassing','उछिन्नु','前作を凌駕する傑作だ。'],
+      ['N1','惹起','じゃっき','jakki','議論や事件を引き起こす','Provoking','उत्पन्न गर्नु','激しい議論を惹起した。'],
+      ['N1','齟齬','そご','sogo','食い違って合わないこと','Discrepancy','असंगति','双方の認識に齟齬が生じた。'],
+      ['N1','涵養','かんよう','kanyou','自然に精神や知識を養う','Cultivation','संवर्धन','豊かな感性を涵養する。'],
+      ['N1','堅持','けんじ','kenji','立場を固く守り続ける','Holding fast','दृढतापूर्वक राख्नु','従来の立場を堅持する。'],
+      ['N1','看過','かんか','kanka','見過ごすこと','Overlooking','बेवास्ता गर्नु','この問題は看過できない。'],
+      ['N1','培う','つちかう','tsuchikau','長い時間をかけて養う','To cultivate','विकसित गर्नु','長年の経験で技術を培った。'],
+      ['N1','覆す','くつがえす','kutsugaesu','定説や結果をひっくり返す','To overturn','उल्टाउनु','従来の定説を覆す発見だ。'],
+      ['N1','緻密','ちみつ','chimitsu','非常に細かく隙がない','Meticulous','सूक्ष्म','緻密な計画が成功を呼んだ。'],
+      ['N1','顕在','けんざい','kenzai','隠れていたものが現れる','Manifest / Apparent','प्रकट','潜在的な課題が顕在化した。'],
+      ['N1','普遍的','ふへんてき','fuhenteki','すべてに共通する様子','Universal','सर्वव्यापी','普遍的な価値を追求する。'],
+      ['N1','抜本的','ばっぽんてき','bapponteki','根本から改める様子','Drastic / Fundamental','आमूल','抜本的な対策が求められる。'],
+      ['N1','乖離','かいり','kairi','大きく離れて食い違う','Divergence','दूरी / भिन्नता','理想と現実が乖離している。'],
+      ['N1','頓挫','とんざ','tonza','計画が途中で止まること','Setback / Stall','अवरोध','資金不足で計画が頓挫した。'],
+      ['N1','俯瞰','ふかん','fukan','高い所から全体を見渡す','Bird\'s-eye view','समग्र दृष्टि','全体を俯瞰して判断する。'],
+      ['N1','示唆','しさ','shisa','それとなく教え示すこと','Suggestion / Hint','संकेत','この研究は重要な示唆を与える。']
+    ];
+
+    // =========================================================================
+    // 4. 100 REAL GRAMMAR PATTERNS (20 N5, 20 N4, 20 N3, 20 N2, 20 N1)
+    // Format: [level, pattern, connection, jaDesc, enDesc, neDesc, exampleJP]
+    // =========================================================================
+    const GRAMMAR_DATA = [
+      // N5 (1-20)
+      ['N5','A は B です','名詞1 + は + 名詞2 + です','「AはBだ」と丁寧に説明する基本文型。','Polite topic-comment ("A is B").','A चाहीँ B हो भनी बताउन।','わたしは学生です。'],
+      ['N5','A は B じゃありません','名詞1 + は + 名詞2 + じゃありません','名詞の丁寧な否定形。','Polite negative for nouns ("A is not B").','नामको नकारात्मक रूप।','わたしは先生じゃありません。'],
+      ['N5','〜ですか','文 + か','相手に質問するときの疑問文。','Turns a sentence into a polite question.','प्रश्न सोध्न प्रयोग गरिन्छ।','これはあなたの本ですか。'],
+      ['N5','名詞 の 名詞','名詞1 + の + 名詞2','所有や所属を表す助詞「の」。','Shows possession or affiliation.','सम्बन्ध वा स्वामित्व जनाउन।','これは日本語の本です。'],
+      ['N5','名詞 を 動詞','名詞 + を + 他動詞','動作の対象（目的語）を表す。','Marks the direct object of an action.','क्रियाको कर्म जनाउन।','毎日日本語を勉強します。'],
+      ['N5','場所 に 行きます','場所 + に／へ + 行く・来る','移動の目的地を表す。','Indicates destination of movement.','गन्तव्य स्थान जनाउन।','明日学校に行きます。'],
+      ['N5','場所 で 動作','場所 + で + 動作動詞','動作が行われる場所を表す。','Marks location where an action happens.','काम हुने स्थान जनाउन।','図書館で本を読みます。'],
+      ['N5','時間 に 動作','時刻・曜日 + に + 動詞','動作を行う具体的な時間を表す。','Marks specific time of an action.','निश्चित समय जनाउन।','毎朝七時に起きます。'],
+      ['N5','〜から 〜まで','時間・場所 + から + まで','出発点・開始時刻と終了点を表す。','Indicates "from ... to ...".','देखि ... सम्म जनाउन।','九時から五時まで働きます。'],
+      ['N5','〜たいです','動詞ます形 + たいです','話し手の希望や願望を表す。','Expresses speaker\'s desire ("want to").','आफ्नो इच्छा व्यक्त गर्न।','寿司を食べたいです。'],
+      ['N5','〜ませんか','動詞ます形 + ませんか','相手を丁寧に誘う表現。','Polite invitation ("Won\'t you...").','विनम्र निमन्त्रणा दिन।','一緒に勉強しませんか。'],
+      ['N5','〜ましょう','動詞ます形 + ましょう','一緒にしようと提案する表現。','Suggesting an action ("Let\'s...").','सँगै गरौं भनी प्रस्ताव गर्न।','少し休みましょう。'],
+      ['N5','〜てください','動詞て形 + ください','相手に丁寧にお願い・指示する。','Polite request ("Please do...").','विनम्र अनुरोध गर्न।','ゆっくり話してください。'],
+      ['N5','〜てもいいですか','動詞て形 + もいいですか','相手に許可を求めるときに使う。','Asking for permission ("May I...").','अनुमति माग्न।','ここで写真を撮ってもいいですか。'],
+      ['N5','〜てはいけません','動詞て形 + はいけません','禁止（「〜してはいけない」）を表す。','Expresses prohibition ("Must not").','निषेध जनाउन।','ここでタバコを吸ってはいけません。'],
+      ['N5','〜が好きです','名詞 + が + 好きです','好みの対象を表す。','Expresses liking something.','मन पर्ने कुरा बताउन।','わたしは日本の音楽が好きです。'],
+      ['N5','〜があります／います','名詞 + が + あります／います','物（ある）や人・動物（いる）の存在。','Expresses existence of things/living beings.','कुनै वस्तु वा व्यक्तिको उपस्थिति।','机の上に本があります。'],
+      ['N5','〜から（理由）','文 + から','原因や理由を表す。','Indicates reason ("because").','कारण बताउन।','雨が降っていますから、傘を持ちます。'],
+      ['N5','〜たり 〜たりします','動詞た形 + り + します','代表的な動作をいくつか挙げる。','Listing representative actions.','धेरै काममध्ये केही उदाहरण दिन।','休日は本を読んだり、散歩したりします。'],
+      ['N5','〜より 〜のほうが','A + より + B + のほうが','二つのものを比較する表現。','Compares two things ("B is more ... than A").','दुई कुराको तुलना गर्न।','バスより電車のほうが速いです。'],
+      // N4 (21-40)
+      ['N4','〜ています','動詞て形 + います','現在進行中の動作や状態の継続。','Ongoing action or resulting state.','अहिले भइरहेको काम वा अवस्था।','今、日本語を勉強しています。'],
+      ['N4','〜ことができます','動詞辞書形 + ことができます','能力や可能性を表す。','Expresses ability ("can do").','क्षमता वा सम्भावना जनाउन।','日本語を話すことができます。'],
+      ['N4','〜なければなりません','動詞ない形(い削除) + ければなりません','義務や必要性を表す。','Expresses obligation ("must / have to").','अनिवार्यता जनाउन।','毎日練習しなければなりません。'],
+      ['N4','〜たことがあります','動詞た形 + ことがあります','過去の経験を表す。','Expresses past experience ("have done").','विगतको अनुभव बताउन।','富士山を見たことがあります。'],
+      ['N4','〜ほうがいいです','動詞た形／ない形 + ほうがいいです','相手へのアドバイスを表す。','Gives advice ("had better...").','सल्लाह दिन।','早く寝たほうがいいです。'],
+      ['N4','〜つもりです','動詞辞書形／ない形 + つもりです','話し手の予定や意志を表す。','Expresses intention or plan.','आफ्नो योजना बताउन।','来年N3を受けるつもりです。'],
+      ['N4','〜と思います','普通形 + と思います','話し手の意見や推測を表す。','Expresses opinion or thought ("I think").','आफ्नो विचार व्यक्त गर्न।','明日は晴れると思います。'],
+      ['N4','〜と言いました','普通形 + と言いました','他の人の言葉を引用して伝える。','Quoting what someone said.','अरूको भनाइ उद्धृत गर्न।','先生は明日テストがあると言いました。'],
+      ['N4','〜てみます','動詞て形 + みます','試しにやってみることを表す。','Trying something out ("try doing").','प्रयास गरेर हेर्न।','この着物を着てみます。'],
+      ['N4','〜てしまいます','動詞て形 + しまいます','動作の完了や残念な気持ちを表す。','Completion or regretful action.','काम पूरा भएको वा पछुतो जनाउन।','電車に傘を忘れてしまいました。'],
+      ['N4','〜ておきます','動詞て形 + おきます','前もって準備をしておくこと。','Doing something in advance.','पहिले नै तयारी गरिराख्न।','会議の前に資料を読んでおきます。'],
+      ['N4','〜ながら','動詞ます形 + ながら','二つの動作を同時に行う。','Doing two actions simultaneously ("while").','दुई काम एकैसाथ गर्दा।','音楽を聴きながら散歩します。'],
+      ['N4','〜やすい／にくい','動詞ます形 + やすい／にくい','〜するのが簡単／難しいことを表す。','Easy to do / hard to do.','गर्न सजिलो वा गाह्रो जनाउन।','このペンはとても書きやすいです。'],
+      ['N4','〜すぎる','動詞ます形／形容詞語幹 + すぎる','程度が普通を超えていること。','Excessiveness ("too much").','आवश्यकताभन्दा बढी हुँदा।','昨日はご飯を食べすぎました。'],
+      ['N4','〜のに（逆接）','普通形 + のに','予想に反する結果への不満や驚き。','"Even though / despite" (unexpected).','अपेक्षा विपरीत नतिजा आउँदा।','約束したのに、彼は来ませんでした。'],
+      ['N4','〜ので（理由）','普通形（な形容詞・名詞な）+ ので','丁寧で客観的な理由を表す。','Polite/objective reason ("because").','विनम्र रूपमा कारण बताउन।','風邪を引いたので、学校を休みます。'],
+      ['N4','〜なら（条件）','名詞・普通形 + なら','相手の話題を受けて条件を示す。','"If it is the case that...".','शर्त वा सन्दर्भ जनाउन।','京都へ行くなら、春がいいですよ。'],
+      ['N4','〜てあげる／くれる／もらう','動詞て形 + あげる／くれる／もらう','親切な行為のやり取りを表す。','Giving and receiving favors.','सहयोगको आदानप्रदान जनाउन।','友達が日本語を教えてくれました。'],
+      ['N4','〜ようにします','動詞辞書形／ない形 + ようにします','習慣になるよう努力・心がける。','Making an effort to do regularly.','नियमित प्रयास गर्न।','毎日野菜を食べるようにしています。'],
+      ['N4','〜かもしれません','普通形 + かもしれません','可能性が低い推測を表す。','Expresses possibility ("might / maybe").','सम्भावना ("हुन सक्छ") जनाउन।','午後は雨が降るかもしれません。'],
+      // N3 (41-60)
+      ['N3','〜ようになる','動詞辞書形／可能形 + ようになる','変化してできるようになること。','Gradual change in ability/state.','बिस्तारै गर्न सक्ने भएको परिवर्तन।','新聞が読めるようになりました。'],
+      ['N3','〜おかげで','普通形／名詞の + おかげで','良い結果になった感謝の理由。','"Thanks to..." (positive outcome).','राम्रो नतिजाको कारण।','先生のおかげで合格しました。'],
+      ['N3','〜せいで','普通形／名詞の + せいで','悪い結果になった原因を表す。','"Because of..." (negative outcome).','नराम्रो नतिजाको कारण।','寝坊したせいで電車に遅れた。'],
+      ['N3','〜うちに','動詞ている／形容詞／名詞の + うちに','状態が変わらない間に何かをする。','"While..." (before state changes).','अवस्था बदल्नुअघि नै।','温かいうちに食べてください。'],
+      ['N3','〜わけではない','普通形／な形容詞な + わけではない','部分的な否定を表す。','"Does not necessarily mean...".','आंशिक अस्वीकार गर्दा।','高いから美味しいわけではない。'],
+      ['N3','〜ことにする','動詞辞書形／ない形 + ことにする','自分の意志で決断したことを表す。','Personal decision ("decide to").','आफ्नै निर्णय जनाउन।','毎日漢字を十個覚えることにした。'],
+      ['N3','〜ことになる','動詞辞書形／ない形 + ことになる','周囲の事情や規則で決まること。','Decision made by external factors.','बाहिरी नियम वा परिस्थितिले तय हुँदा।','来月から東京で働くことになった。'],
+      ['N3','〜に対して','名詞 + に対して','対象への態度や二つの対比を表す。','"Toward / In contrast to".','कसैप्रति व्यवहार वा तुलना।','お客様に対して丁寧に話す。'],
+      ['N3','〜によって','名詞 + によって','原因・手段・違いによる変化を表す。','"By means of / depending on".','माध्यम वा भिन्नता अनुसार।','国によって習慣が違います。'],
+      ['N3','〜について','名詞 + について','話題やテーマを示す。','"About / regarding".','विषय वा बारेमा बताउन।','日本の文化について調べています。'],
+      ['N3','〜ばかり','動詞て形／名詞 + ばかり','そればかり繰り返す様子。','"Only / nothing but".','एउटै कुरा मात्र गरिरहनु।','最近、甘いものばかり食べている。'],
+      ['N3','〜はずだ','普通形（名詞の）+ はずだ','根拠のある強い確信を表す。','"Should be / expected to be".','प्रमाणसहितको निश्चितता।','彼はもう駅に着いているはずだ。'],
+      ['N3','〜ために','動詞辞書形／名詞の + ために','目的や原因を表す。','"In order to / for the sake of".','उद्देश्य वा लागि।','留学するために貯金しています。'],
+      ['N3','〜代わりに','動詞普通形／名詞の + 代わりに','交換や代理を表す。','"Instead of / in exchange for".','सट्टामा वा बदलामा।','コーヒーの代わりにお茶を飲んだ。'],
+      ['N3','〜に比べて','名詞 + に比べて','二つを比較して違いを述べる。','"Compared to...".','तुलना गर्दा।','去年に比べて今年は暖かい。'],
+      ['N3','〜とおりに','動詞た形・辞書形／名詞の + とおりに','見本や説明と同じように行う。','"Just as / in the same way as".','भने अनुसार वा जस्ताको तस्तै।','説明書のとおりに組み立てた。'],
+      ['N3','〜まま','動詞た形／名詞の + まま','ある状態を変えずに保つこと。','"Leaving as it is".','अवस्था नबदली त्यत्तिकै राख्नु।','電気をつけたまま寝てしまった。'],
+      ['N3','〜最中に','動詞ている／名詞の + 最中に','まさにその真っ最中に何かが起こる。','"Right in the middle of...".','ठीक त्यही काम भइरहँदा।','会議の最中に電話が鳴った。'],
+      ['N3','〜たびに','動詞辞書形／名詞の + たびに','毎回必ず同じことが起こる。','"Every time...".','हरेक पटक।','この曲を聴くたびに故郷を思い出す。'],
+      ['N3','〜らしい','普通形／名詞 + らしい','伝聞による推測や典型的な特徴。','"Seems like / typical of".','सुनेको आधारमा अनुमान वा विशेषता।','今日は春らしい暖かい天気だ。'],
+      // N2 (61-80)
+      ['N2','〜にしたがって','動詞辞書形／名詞 + にしたがって','一方の変化に伴いもう一方も変わる。','"As / in accordance with".','परिवर्तन वा नियम अनुसार।','規則にしたがって行動してください。'],
+      ['N2','〜にもかかわらず','普通形／名詞 + にもかかわらず','予想に反する結果（硬い表現）。','"Despite / in spite of" (formal).','अपेक्षा विपरीत (औपचारिक)।','大雨にもかかわらず参加者が多い。'],
+      ['N2','〜ざるを得ない','動詞ない形(ない削除) + ざるを得ない','不本意だがそうするしかない。','"Have no choice but to".','नचाहे पनि गर्नै पर्ने बाध्यता।','計画を変更せざるを得ない。'],
+      ['N2','〜わけにはいかない','動詞辞書形 + わけにはいかない','社会通念や立場上できない。','"Cannot afford to / must not".','सामाजिक वा नैतिक कारणले नमिल्ने।','大切な会議なので休むわけにはいかない。'],
+      ['N2','〜をもとに（して）','名詞 + をもとに（して）','それを材料・基準にして作る。','"Based on...".','आधार बनाएर।','データをもとに分析します。'],
+      ['N2','〜ばかりか','普通形／名詞 + ばかりか','それだけでなくさらに別のことまで。','"Not only ... but also ...".','यो मात्र होइन अझ...।','英語ばかりか日本語も話せる。'],
+      ['N2','〜にわたって','名詞 + にわたって','広い期間や範囲に及ぶこと。','"Over / throughout (time/area)".','लामो अवधि वा विस्तृत क्षेत्र।','三日間にわたって会議が行われた。'],
+      ['N2','〜に関して','名詞 + に関して','あるテーマに関連すること全般。','"Regarding / concerning".','सम्बन्धमा / बारेमा।','この件に関して質問があります。'],
+      ['N2','〜に伴って','動詞辞書形／名詞 + に伴って','変化と一緒に別の変化が起こる。','"Along with / accompanying".','परिवर्तनसँगै अर्को परिवर्तन।','人口増加に伴って住宅が不足した。'],
+      ['N2','〜をはじめ','名詞 + をはじめ','代表的な例を挙げて他も含める。','"Starting with / including".','प्रमुख उदाहरण सहित अन्य।','社長をはじめ全社員が参加した。'],
+      ['N2','〜をめぐって','名詞 + をめぐって','ある問題を中心に議論や対立がある。','"Concerning / over (a dispute/topic)".','कुनै विषयलाई लिएर।','新計画をめぐって激しい議論が続いた。'],
+      ['N2','〜において','名詞 + において','場所・時代・分野を表す硬い表現。','"In / at / on" (formal).','स्थान वा क्षेत्रमा (औपचारिक)।','現代社会において情報は重要だ。'],
+      ['N2','〜を通じて','名詞 + を通じて','手段・仲介、または全期間を表す。','"Through / via / throughout".','माध्यमबाट वा अवधिभर।','仕事を通じて多くの人と出会った。'],
+      ['N2','〜に限らず','名詞 + に限らず','それだけでなく広く全体に及ぶ。','"Not limited to...".','त्यसमा मात्र सीमित नभई।','この映画は子供に限らず大人も楽しめる。'],
+      ['N2','〜ものの','普通形 + ものの','事実は認めるが期待通りにならない。','"Although / even though".','यद्यपि / भए तापनि।','春になったものの、まだ寒い日が続く。'],
+      ['N2','〜つつある','動詞ます形 + つつある','ある方向へ変化が進行中である。','"In the process of changing".','परिवर्तन हुँदै गइरहेको।','環境問題は少しずつ改善しつつある。'],
+      ['N2','〜かねる','動詞ます形 + かねる','心理的・状況的にするのが難しい。','"Find it difficult to / cannot".','गर्न गाह्रो वा असमर्थ हुनु।','そのご要望にはお応えしかねます。'],
+      ['N2','〜抜く','動詞ます形 + 抜く','困難を乗り越えて最後までやり遂げる。','"Do thoroughly to the very end".','अन्त्यसम्म पूरा गर्नु।','どんなに苦しくても最後まで走り抜いた。'],
+      ['N2','〜次第','動詞ます形 + 次第','それが終わったらすぐ次に進む。','"As soon as...".','हुनेबित्तिकै।','準備ができ次第、ご連絡いたします。'],
+      ['N2','〜を踏まえて','名詞 + を踏まえて','前提や事実をしっかり考慮して行う。','"Based on / taking into account".','तथ्यलाई ध्यानमा राखेर।','前回の反省を踏まえて計画を立てた。'],
+      // N1 (81-100)
+      ['N1','〜を余儀なくされる','名詞 + を余儀なくされる','やむを得ない事情でそうさせられる。','"Be forced to / have no choice".','बाध्यकारी परिस्थितिले गर्दा।','台風のため中止を余儀なくされた。'],
+      ['N1','〜に至っては','名詞 + に至っては','極端な例を挙げて強調する。','"When it comes to..." (extreme).','अति भएको उदाहरण दिँदा।','彼に至っては一度も連絡がない。'],
+      ['N1','〜ならではの','名詞 + ならではの','まさにそれだけに備わっている魅力。','"Unique to / characteristic only of".','त्यसैमा मात्र पाइने विशेष गुण।','京都ならではの伝統文化を楽しむ。'],
+      ['N1','〜極まりない','な形容詞語幹 + 極まりない','この上なく〜だと強く強調する。','"Extremely / utterly".','अत्यन्तै / हदभन्दा बढी।','夜道の一人歩きは危険極まりない。'],
+      ['N1','〜をもって','名詞 + をもって','手段や期限の区切りを表す改まった表現。','"With / by means of / as of".','माध्यम वा समयसीमा (औपचारिक)।','本日をもって営業を終了いたします。'],
+      ['N1','〜ともなると','名詞／動詞辞書形 + ともなると','その段階になると当然〜だ。','"Once it reaches the level of...".','त्यो स्तरमा पुगेपछि।','N1ともなると高度な語彙が必要だ。'],
+      ['N1','〜に即して','名詞 + に即して','現実や基準から離れずに合わせる。','"In accordance with / based on".','तथ्य वा नियम अनुसार।','事実に即して冷静に判断すべきだ。'],
+      ['N1','〜を問わず','名詞 + を問わず','条件や区別に関係なくすべて。','"Regardless of...".','भेदभाव वा शर्त बिना।','年齢や国籍を問わず応募できます。'],
+      ['N1','〜にあって','名詞 + にあって','特別な時代や状況の中で。','"In the midst of (a situation/era)".','विशेष परिस्थिति वा युगमा।','厳しい経済状況にあって業績を伸ばした。'],
+      ['N1','〜を皮切りに','名詞 + を皮切りに','それを最初として次々に広がる。','"Starting with ... (followed by more)".','त्यसबाट सुरु भई क्रमशः फैलिनु।','東京公演を皮切りに全国ツアーが始まる。'],
+      ['N1','〜に先立って','名詞／動詞辞書形 + に先立って','重要な出来事の前に前もって行う。','"Prior to / ahead of".','मुख्य कार्यक्रम अघि।','開会式に先立ってリハーサルが行われた。'],
+      ['N1','〜をものともせず','名詞 + をものともせず','大きな困難を気にせず突き進む。','"In defiance of / undaunted by".','कठिनाइको वास्ता नगरी।','逆風をものともせず挑戦を続けた。'],
+      ['N1','〜てやまない','動詞て形 + やまない','心からずっと強く願っている。','"Never stop hoping/wishing".','मनैदेखि निरन्तर कामना गर्नु।','皆様のご健康を願ってやみません。'],
+      ['N1','〜に堪えない','名詞／動詞辞書形 + に堪えない','強い感情を抑えきれない・見るに値しない。','"Cannot bear / deeply moved".','भावना थाम्न नसक्नु।','長年の努力が実り感謝に堪えない。'],
+      ['N1','〜ざるを得ない（文語）','動詞未然形 + ざるを得ない','論理的・状況的に避けられない。','"Inevitably must".','अनिवार्य रूपमा गर्नैपर्ने।','抜本的な見直しを行わざるを得ない。'],
+      ['N1','〜かたわら','動詞辞書形／名詞の + かたわら','本業の合間に別のことも行う。','"While also doing (on the side)".','मुख्य कामको साथसाथै।','会社で働くかたわら小説を書いている。'],
+      ['N1','〜ばこそ','動詞ば形 + こそ','まさにその理由があるからこそ。','"Precisely because...".','ठीक त्यही कारणले गर्दा नै।','努力を続けたばこそ成功できたのだ。'],
+      ['N1','〜ながらも','動詞ます形／形容詞 + ながらも','そうである一方で逆の側面もある。','"Although / while being".','हुँदाहुँदै पनि।','小さな店ながらも味は一流だ。'],
+      ['N1','〜べく','動詞辞書形 + べく','「〜するために」という硬い目的表現。','"In order to..." (formal/literary).','उद्देश्यका लागि (औपचारिक)।','目標を達成すべく毎日研鑽を積む。'],
+      ['N1','〜といったらない','形容詞・名詞 + といったらない','言葉で表せないほど程度が激しい。','"Beyond words / extraordinarily".','वर्णन गर्न नसकिने गरी।','山頂からの景色の美しさといったらない。']
+    ];
+
+    // =========================================================================
+    // 5. 100 REAL SHORT READING PASSAGES (20 N5, 20 N4, 20 N3, 20 N2, 20 N1)
+    // Format: [level, title, passageJP, keywordsStr, jaNote, enNote, neNote]
+    // =========================================================================
+    const READING_DATA = [
+      // N5 (1-20)
+      ['N5','わたしの朝','毎朝七時に起きます。顔を洗って、パンとコーヒーを食べます。八時に家を出て、電車で学校へ行きます。','毎朝, 起きる, 電車','朝のルーティンを説明する基本文です。','I wake up at 7, eat bread and coffee, and take the train to school at 8.','हरेक बिहान ७ बजे उठ्छु, पाउरोटी र कफी खान्छु अनि ८ बजे रेलमा स्कूल जान्छु।'],
+      ['N5','日曜日のカフェ','日曜日に友達と駅前のカフェへ行きました。とても静かな店でした。お茶とケーキを注文して、楽しく話しました。','駅前, 静か, 注文','過去形「〜ました」の練習です。','On Sunday I went to a quiet cafe by the station with a friend for tea and cake.','आइतबार साथीसँग स्टेशन अगाडिको शान्त क्याफेमा गएर चिया र केक खायौं।'],
+      ['N5','好きな食べ物','わたしは日本のラーメンが大好きです。特に醤油ラーメンが好きです。毎週土曜日に駅の近くの店で食べます。','大好き, 特に, 毎週','好みと頻度を表す表現です。','I love Japanese ramen, especially soy sauce ramen, and eat it every Saturday.','मलाई जापानी रामेन धेरै मन पर्छ, हरेक शनिबार स्टेशन नजिकको पसलमा खान्छु।'],
+      ['N5','わたしの部屋','わたしの部屋は少し狭いですが、とてもきれいです。大きな窓があります。机の上にパソコンと辞書があります。','狭い, 窓, 辞書','存在表現「あります」と形容詞の練習。','My room is a bit small but clean, with a big window and a PC on the desk.','मेरो कोठा अलि सानो भए पनि सफा छ, ठूलो झ्याल र टेबुलमा कम्प्युटर छ।'],
+      ['N5','家族の紹介','わたしの家族は四人です。父と母と姉がいます。父は会社員で、母は料理がとても上手です。','家族, 会社員, 上手','家族の人数と職業の紹介文です。','There are four people in my family. My father is an office worker and my mother cooks well.','मेरो परिवारमा चार जना छन्। बुबा जागिरे हुनुहुन्छ र आमा मिठो खाना पकाउनुहुन्छ।'],
+      ['N5','図書館での勉強','学校が終わってから、図書館へ行きます。図書館は静かですから、よく集中できます。そこで二時間日本語を勉強します。','終わる, 図書館, 集中','理由「〜から」を使った日常文です。','After school I go to the quiet library and study Japanese for two hours.','स्कूल सकिएपछि शान्त पुस्तकालयमा गएर दुई घण्टा जापानी भाषा पढ्छु।'],
+      ['N5','雨の日','今日は朝から雨が降っています。少し寒いですから、暖かいコートを着ました。傘を持って出かけます。','降る, 暖かい, 傘','天気と服装の表現です。','It has been raining since morning. It is chilly, so I wore a warm coat and took an umbrella.','आज बिहानैदेखि पानी परिरहेको छ, चिसो भएकाले न्यानो कोट र छाता लिएर निस्कन्छु।'],
+      ['N5','スーパーで買い物','夕方、駅の近くのスーパーへ行きました。りんごを三つと牛乳を一本買いました。全部で六百円でした。','夕方, 牛乳, 全部で','助数詞（つ・本）と値段の表現です。','In the evening I bought three apples and one milk at the supermarket for 600 yen.','साँझ सुपरमार्केटबाट तीनवटा स्याउ र एक बोटल दूध ६०० येनमा किनें।'],
+      ['N5','週末の予定','今度の土曜日に友達と公園へ行きます。天気が良かったら、一緒にお弁当を食べます。写真を撮るのが楽しみです。','今度, 公園, お弁当','予定と楽しみを話す文章です。','This Saturday I will go to the park with friends to eat bento and take photos.','आउने शनिबार साथीहरूसँग पार्क गएर बेन्तो खाने र फोटो खिच्ने योजना छ।'],
+      ['N5','わたしの趣味','わたしの趣味は音楽を聴くことです。毎日電車の中で日本の歌を聴きます。ときどきギターも弾きます。','趣味, 聴く, ときどき','「〜こと」を使った趣味の紹介です。','My hobby is listening to music. I listen to Japanese songs on the train daily.','मेरो रुचि संगीत सुन्ने हो। हरेक दिन रेलमा जापानी गीत सुन्छु।'],
+      ['N5','ペットの犬','うちには白い犬がいます。名前はポチです。毎朝、父とポチは公園を散歩します。とても元気な犬です。','白い, 散歩, 元気','動物には「います」を使います。','We have a white dog named Pochi who walks in the park with my dad every morning.','हाम्रो घरमा पोची नामको सेतो कुकुर छ जो हरेक बिहान बुबासँग पार्क घुम्छ।'],
+      ['N5','日本語のクラス','日本語のクラスにはいろいろな国の学生がいます。みんなとても親切です。休み時間に日本語で話します。','いろいろな, 親切, 休み時間','学校生活の描写です。','Students from various countries are in my Japanese class, and everyone is kind.','जापानी कक्षामा विभिन्न देशका विद्यार्थी छन् र सबै निकै दयालु छन्।'],
+      ['N5','初めての寿司','先週、初めて回転寿司へ行きました。サーモンとたまごを食べました。安くてとても美味しかったです。','初めて, 回転寿司, 安い','形容詞のて形「安くて」の練習です。','Last week I went to conveyor-belt sushi for the first time. It was cheap and delicious.','गत हप्ता पहिलोपटक काइतेन सुशी गएँ, सस्तो र निकै मिठो थियो।'],
+      ['N5','季節と天気','日本には春・夏・秋・冬の四つの季節があります。わたしは春が一番好きです。きれいな桜が咲くからです。','季節, 一番, 桜','季節の好みと理由を述べる文です。','Japan has four seasons. I like spring best because beautiful cherry blossoms bloom.','जापानमा चार ऋतु छन्, मलाई वसन्त सबैभन्दा मन पर्छ किनकि साकुरा फुल्छ।'],
+      ['N5','アルバイト','わたしは週に三回、レストランでアルバイトをしています。仕事は少し忙しいですが、日本語の練習になります。','週に三回, 忙しい, 練習','アルバイト生活の基本表現です。','I work part-time at a restaurant three times a week; it is good Japanese practice.','म हप्तामा तीन पटक रेस्टुरेन्टमा पार्ट-टाइम काम गर्छु, जसले जापानी अभ्यास हुन्छ।'],
+      ['N5','電車に乗る','東京の電車はとても便利です。時間どおりに来ます。朝は少し混みますが、速くて安全です。','便利, 時間どおり, 混む','交通機関の特徴を表す文です。','Tokyo trains are convenient and punctual, though a bit crowded in the morning.','टोकियोका रेलहरू समयमै आउँछन् र सुविधाजनक छन्, बिहान अलि भीड हुन्छ।'],
+      ['N5','誕生日のプレゼント','昨日は母の誕生日でした。わたしはきれいな花を買ってあげました。母はとても喜びました。','誕生日, 買ってあげる, 喜ぶ','プレゼントと気持ちの表現です。','Yesterday was my mother\'s birthday. I bought her flowers and she was very happy.','हिजो आमाको जन्मदिन थियो, मैले फूल किनिदिएँ र आमा निकै खुसी हुनुभयो।'],
+      ['N5','スポーツ','わたしはサッカーを見るのが好きです。休みの日に友達と公園でサッカーをすることもあります。','サッカー, 休みの日, 〜こともある','スポーツの習慣を表す文です。','I like watching soccer and sometimes play it with friends in the park on holidays.','मलाई फुटबल हेर्न मन पर्छ र बिदामा साथीहरूसँग पार्कमा खेल्छु पनि।'],
+      ['N5','夜ご飯','今日の夜ご飯はカレーライスです。母が作ってくれました。にんじんとじゃがいもがたくさん入っています。','夜ご飯, 作ってくれる, たくさん','料理と「〜てくれる」の練習です。','Tonight\'s dinner is curry rice made by my mother, with lots of carrots and potatoes.','आज रातिको खाना आमाले बनाउनुभएको करी-राइस हो जसमा धेरै तरकारी छ।'],
+      ['N5','おやすみ前','夜は十一時に寝ます。寝る前に少し本を読みます。それから電気を消して、ゆっくり休みます。','寝る前, 電気を消す, ゆっくり','「〜前に」を使った夜の習慣です。','I go to bed at 11 PM after reading a little and turning off the light.','राति ११ बजे सुत्नुअघि अलि किताब पढ्छु अनि बत्ती निभाएर आराम गर्छु।'],
+      // N4 (21-40)
+      ['N4','漢字の練習習慣','去年から日本語を勉強しています。最初は漢字が難しかったですが、毎日十五分書く練習を続けているので、少しずつ読めるようになりました。','去年, 続ける, 読めるようになる','継続の大切さを伝えるN4基本文。','By practicing Kanji 15 minutes daily since last year, I have gradually become able to read.','गत वर्षदेखि हरेक दिन १५ मिनेट कान्जी अभ्यास गरेकाले अहिले अलिअलि पढ्न सक्छु।'],
+      ['N4','京都への旅行計画','来月の連休に京都へ旅行するつもりです。古いお寺を見たり、抹茶を飲んだりしたいです。今、ホテルの予約を準備しています。','連休, お寺, 準備','「〜つもり」「〜たり」の復習文。','I plan to visit Kyoto next holiday to see temples and drink matcha.','अर्को महिनाको बिदामा क्योटो घुम्न जाने र मन्दिर हेर्ने योजना छ।'],
+      ['N4','日本のコンビニ','日本のコンビニは二十四時間開いていて本当に便利です。お弁当を買うだけでなく、荷物を送ったり料金を払ったりすることもできます。','開いている, だけでなく, 料金','生活に密着したコンビニの説明。','Japanese convenience stores are open 24/7 for food, parcels, and bill payments.','जापानका कोन्बिनी २४ घण्टा खुल्छन् र खानादेखि बिल तिर्नसम्म सुविधा हुन्छ।'],
+      ['N4','風邪の予防','冬になって急に寒くなりました。風邪を引かないように、外から帰ったら必ず手を洗ってうがいをするようにしています。','急に, 予防, うがい','「〜ようにする」を使った健康習慣。','In winter I make sure to wash my hands and gargle after coming home to prevent colds.','जाडोमा रुघाखोकीबाट बच्न घर फर्केपछि हात धुने र कुल्ला गर्ने गर्छु।'],
+      ['N4','道に迷った経験','初めて新宿駅へ行ったとき、出口がたくさんあって道に迷ってしまいました。駅員さんに聞いたら、とても親切に教えてくれました。','出口, 道に迷う, 駅員','「〜てしまう」「〜てくれる」の活用。','I got lost at Shinjuku Station my first time, but a station staff kindly helped me.','पहिलोपटक सिन्जुकु स्टेशनमा बाटो हराएँ, तर कर्मचारीले दयालु भई बाटो देखाइदिनुभयो।'],
+      ['N4','図書館のルール','図書館では静かにしなければなりません。本を借りるときはカードが必要です。二週間以内に返してください。','ルール, 借りる, 以内','義務「〜なければなりません」の練習。','You must be quiet in the library and return borrowed books within two weeks.','पुस्तकालयमा शान्त रहनुपर्छ र लगेको किताब दुई हप्ताभित्र फिर्ता गर्नुपर्छ।'],
+      ['N4','自炊を始める','先月から自分で料理を作るようになりました。最初は時間がかかりましたが、最近は安く美味しく作れるようになって楽しいです。','自炊, 時間がかかる, 楽しい','生活の変化を表す表現です。','I started cooking for myself last month and now enjoy making cheap, tasty meals.','गत महिनादेखि आफैं खाना पकाउन थालें र अहिले सस्तो र मिठो बनाउन रमाइलो लाग्छ।'],
+      ['N4','ゴミの分別','日本ではゴミを燃えるゴミ、燃えないゴミ、資源ゴミに分けて出します。曜日も決まっているので、引っ越したらすぐ確認したほうがいいです。','分別, 資源, 引っ越す','「〜ほうがいいです」のアドバイス文。','In Japan trash is sorted by type and day, so check the rules right after moving.','जापानमा फोहोर छुट्याएर तोकिएको बारमा फाल्नुपर्छ, सरेपछि नियम बुझ्नु राम्रो हुन्छ।'],
+      ['N4','友達との約束','日曜日に友達と映画を見る約束をしていましたが、急用ができてしまったので、電話をして来週に変更してもらいました。','急用, 変更, 〜てもらう','予定変更の丁寧な表現です。','Something urgent came up, so I called my friend to reschedule our movie to next week.','जरुरी काम परेकाले साथीलाई फोन गरेर फिल्म हेर्ने कार्यक्रम अर्को हप्ता सारें।'],
+      ['N4','自転車のルール','駅まで自転車で通っています。雨の日に傘をさしながら自転車に乗るのは危険なので、レインコートを着るようにしています。','通う, 危険, 〜ながら','「〜ながら」と安全意識の文。','Riding a bike while holding an umbrella is dangerous, so I wear a raincoat.','छाता ओढेर साइकल चलाउनु खतरनाक भएकाले म रेनकोट लगाउने गर्छु।'],
+      ['N4','アルバイトの面接','来週、カフェのアルバイト面接があります。緊張していますが、明るい笑顔でハキハキと答えられるように家で練習しています。','面接, 緊張, 笑顔','目標に向けた準備の文章です。','I have a cafe interview next week and am practicing speaking clearly with a smile.','अर्को हप्ता क्याफेको अन्तर्वार्ता छ, त्यसैले घरमा मुस्कुराउँदै बोल्ने अभ्यास गर्दैछु।'],
+      ['N4','四季の楽しみ','日本に来てから、季節ごとの行事を楽しむようになりました。春のお花見や夏の花火大会は、写真で見るよりずっときれいでした。','行事, お花見, 花火大会','比較「〜よりずっと」の練習。','Seasonal events like cherry blossom viewing and fireworks are far prettier in person.','जापानका साकुरा हेर्ने र आतसबाजी जस्ता उत्सव फोटोमा भन्दा प्रत्यक्ष निकै सुन्दर छन्।'],
+      ['N4','早起きのメリット','以前は夜遅くまで起きていましたが、最近早く寝て朝六時に起きるように変えました。朝は頭がすっきりして勉強がはかどります。','以前, すっきり, はかどる','生活リズム改善の文章です。','I switched to waking up at 6 AM; my mind is clear and studying goes much better.','बिहान ६ बजे उठ्न थालेदेखि दिमाग ताजा हुन्छ र पढाइ राम्ररी अघि बढ्छ।'],
+      ['N4','忘れ物に気をつける','電車を降りるとき、網棚に置いた荷物を忘れやすいです。降りる前に必ず自分の周りを確認する習慣をつけたいです。','網棚, 忘れやすい, 確認','「〜やすい」を使った注意喚起文。','It is easy to forget bags on the overhead rack, so always check before getting off.','रेलबाट ओर्लनुअघि सामान नछुटोस् भनी वरपर हेर्ने बानी बसाल्नुपर्छ।'],
+      ['N4','電子辞書とスマホ','分からない言葉があると、すぐスマホの辞書で調べることができます。でも、調べた言葉をノートに書いておくと忘れにくくなります。','電子辞書, 〜ておく, 忘れにくい','「〜ておく」「〜にくい」の応用。','Smartphones make lookups instant, but writing words in a notebook helps retention.','मोबाइलमा तुरुन्त शब्द खोज्न सकिन्छ, तर कपीमा लेखिराख्दा बिर्सिंदैन।'],
+      ['N4','敬語の難しさ','日本のアルバイトでは、お客様に丁寧な敬語を使わなければなりません。最初は間違えることもありましたが、先輩が優しく教えてくれます。','敬語, 先輩, 間違える','職場での学びを描く文章です。','Using polite honorifics at work was hard at first, but my seniors kindly teach me.','काममा केइगो प्रयोग गर्न सुरुमा गाह्रो थियो, तर सिनियरहरूले राम्ररी सिकाउनुहुन्छ।'],
+      ['N4','温泉旅行','冬休みに友達と箱根の温泉へ行ったことがあります。外は雪が降っていましたが、露天風呂はとても暖かくて最高でした。','温泉, 露天風呂, 最高','経験「〜たことがある」の文章。','I once went to a Hakone hot spring in winter; the outdoor bath in the snow was amazing.','जाडो बिदामा हाकोनेको तातोपानी (ओन्सेन) गएको अनुभव निकै उत्कृष्ट थियो।'],
+      ['N4','健康的な食事','忙しいとつい簡単な食事ばかりになりがちですが、野菜や魚もバランスよく食べたほうがいいと思います。','つい, バランス, 食事','健康に関する意見文です。','When busy we eat simple meals, but it is better to eat balanced vegetables and fish.','व्यस्त हुँदा पनि सागसब्जी र माछा सन्तुलित रूपमा खानु राम्रो हुन्छ।'],
+      ['N4','日本の電車マナー','日本の電車の中では、携帯電話で話さないように気をつけます。また、お年寄りや体の不自由な人がいたら席を譲ります。','マナー, お年寄り, 席を譲る','公共マナーの説明文です。','On Japanese trains, avoid phone calls and offer seats to elderly or disabled passengers.','जापानको रेलमा फोनमा नबोल्ने र वृद्धवृद्धालाई सिट छोडिदिने शिष्टाचार छ।'],
+      ['N4','将来の目標','日本語をもっと上手になって、将来は母国と日本をつなぐ仕事をしたいと考えています。そのために毎日少しずつ努力を続けます。','母国, つなぐ, 努力','将来の夢を語るN4まとめ文。','I want to improve my Japanese and work in a job connecting Japan and my home country.','जापानी भाषा अझ राम्रो बनाएर भविष्यमा नेपाल र जापान जोड्ने काम गर्न चाहन्छु।'],
+      // N3 (41-60)
+      ['N3','マイバッグと環境','最近、プラスチックごみを減らすためにマイバッグを持つ人が増えています。小さな行動でも、みんなが続けることで環境に良い影響を与えます。','減らす, 行動, 影響','環境保護に関するN3基本読解。','More people carry reusable bags; small daily actions together help the environment.','प्लास्टिक घटाउन आफ्नै झोला बोक्ने सानो बानीले वातावरणमा ठूलो सकारात्मक प्रभाव पार्छ।'],
+      ['N3','リモートワークの変化','インターネットの普及により、家で働く機会が増えました。通勤時間がなくなるのは快適ですが、運動不足にならないよう注意が必要です。','普及, 通勤, 快適','働き方の変化と課題についての文。','Remote work saves commuting time, though we must be careful to avoid lack of exercise.','घरबाटै काम गर्दा यात्रा समय बच्छ, तर व्यायामको कमी नहोस् भनी ध्यान दिनुपर्छ।'],
+      ['N3','睡眠と記憶力','試験の前に夜遅くまで勉強する人がいますが、実はしっかり寝たほうが記憶が定着しやすいそうです。質の良い睡眠を心がけたいものです。','定着, 質, 心がける','学習効率と睡眠の関係を述べる文。','Sleeping well actually helps memory consolidation more than staying up late cramming.','राति अबेरसम्म पढ्नुभन्दा राम्ररी सुत्दा पढेको कुरा दिमागमा राम्ररी बस्छ।'],
+      ['N3','キャッシュレス決済','日本では現金だけでなく、電子マネーやQRコード決済が広く使われるようになりました。会計が速くなる一方で、使いすぎに気をつける必要があります。','決済, 会計, 一方で','キャッシュレスの利点と注意点。','Cashless payments speed up checkout, though one must watch out for overspending.','डिजिटल भुक्तानीले किनमेल छिटो बनाउँछ, तर बढी खर्च नहोस् भनी सचेत रहनुपर्छ।'],
+      ['N3','読書から学ぶこと','スマホで短いニュースを読む機会は増えましたが、一冊の本をじっくり読むことで、深い思考力や豊かな表現力が身につきます。','じっくり, 思考力, 表現力','読書の価値についての短文。','Reading a full book carefully builds deeper thinking and richer expression than short news.','एउटा पूरै किताब ध्यान दिएर पढ्दा गहिरो सोच र अभिव्यक्ति क्षमता विकास हुन्छ।'],
+      ['N3','第一印象と挨拶','初対面の人と会うとき、明るい声で挨拶するだけで相手の印象は大きく変わります。言葉遣いだけでなく、表情や姿勢も大切です。','初対面, 言葉遣い, 姿勢','コミュニケーションの基本を説く文。','A cheerful greeting greatly improves first impressions, alongside posture and expression.','पहिलो भेटमा उज्यालो स्वरमा अभिवादन गर्दा राम्रो छाप पर्छ।'],
+      ['N3','失敗から学ぶ姿勢','誰でもミスをすることはありますが、大切なのは同じ失敗を繰り返さないことです。原因を確認し、次に活かすことで人は成長します。','繰り返す, 原因, 成長','前向きな成長姿勢についての文章。','Everyone makes mistakes; checking the cause and applying the lesson leads to growth.','गल्ती सबैबाट हुन्छ, तर कारण बुझेर सुधार्दै जाँदा मानिस अघि बढ्छ।'],
+      ['N3','日本の自動販売機','日本の街角には至る所に自動販売機があります。夏は冷たい飲み物、冬は温かい飲み物が買えるので、忙しい毎日の中でとても助かります。','至る所, 自動販売機, 助かる','日本の便利な生活インフラの紹介。','Vending machines are everywhere in Japan, offering cold drinks in summer and hot ones in winter.','जापानमा जताततै भेन्डिङ मेसिन छन्, जसले मौसम अनुसार चिसो वा तातो पेय उपलब्ध गराउँछ।'],
+      ['N3','時間管理の工夫','やるべきことが多い日は、朝のうちに優先順位を決めてリストにしておくと効率的です。一つずつ終わるたびに達成感が得られます。','優先順位, 効率的, 達成感','タスク管理のコツを述べる文章。','Listing priorities in the morning boosts efficiency and gives a sense of achievement.','बिहानै प्राथमिकता सूची बनाएर काम गर्दा समय व्यवस्थापन सहज हुन्छ।'],
+      ['N3','異文化との出会い','外国で暮らすと、自分の国との習慣の違いに驚くことがよくあります。違いを否定せず「そういう考え方もある」と認めると世界が広がります。','異文化, 否定, 認める','多様性を受け入れる姿勢の文章。','Accepting cultural differences instead of rejecting them broadens your worldview.','विदेशी संस्कृतिका भिन्नतालाई स्वीकार गर्दा हाम्रो दृष्टिकोण फराकिलो हुन्छ।'],
+      ['N3','食生活と集中力','朝ご飯を抜いて学校や会社へ行くと、午前中に集中力が落ちやすいと言われています。少しの時間でも何か食べて出かけるべきです。','抜く, 集中力, 〜べきだ','朝食の重要性を伝える文章。','Skipping breakfast lowers morning concentration; even a light meal helps.','बिहानको खाजा नखाई जाँदा एकाग्रता घट्छ, त्यसैले केही न केही खाएर निस्कनुपर्छ।'],
+      ['N3','地域ボランティア','休日に地域の清掃ボランティアに参加しました。普段話さない近所の方々と協力して作業でき、街にも愛着が湧きました。','清掃, 協力, 愛着','地域交流の良さを描く短文。','Joining a local cleanup volunteer event helped me connect with neighbors and love my town.','सामुदायिक सरसफाइमा सहभागी हुँदा छिमेकीहरूसँग चिनजान र सहयोग बढ्यो।'],
+      ['N3','メモを取る習慣','大事な説明を聞くときは、頭だけで覚えようとせずメモを取ることが大切です。後で見返せば、聞き間違いや忘れを防げます。','見返す, 聞き間違い, 防ぐ','ビジネス・学習の基本習慣。','Taking notes during important explanations prevents misunderstandings and forgetting.','महत्वपूर्ण कुरा सुन्दा टिपोट गर्ने बानीले गल्ती र बिर्सने समस्या रोक्छ।'],
+      ['N3','自然の中でリフレッシュ','毎日パソコンやスマホの画面を見ていると、目も心も疲れてしまいます。週末に公園の緑を見るだけでも気分転換になります。','画面, 気分転換, 緑','デジタル疲労の解消法。','Looking at screens all day tires eyes and mind; even a park walk refreshes you.','लगातार स्क्रिन हेर्दा थकान हुन्छ, बिदामा हरियालीमा घुम्दा मन ताजा हुन्छ।'],
+      ['N3','計画的な貯金','将来の留学や旅行のために、毎月決まった額を貯金することにしました。無駄遣いを減らすことで、本当に欲しいものが見えてきます。','決まった額, 無駄遣い, 〜ことにする','お金の管理についての短文。','Saving a fixed amount monthly cuts waste and clarifies what you truly want.','भविष्यका लागि हरेक महिना निश्चित रकम बचत गर्दा अनावश्यक खर्च घट्छ।'],
+      ['N3','言葉のニュアンス','辞書で同じ意味に見える言葉でも、使う場面によってニュアンスが異なります。例文をたくさん読むことで自然な使い分けが分かります。','ニュアンス, 異なる, 使い分け','語学学習のコツを伝える文。','Words with similar dictionary meanings differ in nuance; reading examples teaches usage.','उस्तै अर्थ लाग्ने शब्दको प्रयोग फरक हुन्छ, धेरै उदाहरण पढ्दा सही प्रयोग बुझिन्छ।'],
+      ['N3','防災への備え','日本は地震が多い国なので、普段から水や非常食を準備しておくことが不可欠です。避難場所も事前に確認しておきましょう。','防災, 非常食, 避難場所','日本生活で大切な防災知識。','Because Japan has frequent earthquakes, keep emergency water/food and know your shelter.','जापानमा भूकम्प धेरै आउने भएकाले पानी, आपतकालीन खाना र सुरक्षित स्थान पहिल्यै थाहा पाउनुपर्छ।'],
+      ['N3','人の話を聞く力','コミュニケーションでは上手に話すことだけでなく、相手の話を最後までしっかり聞くことも同じくらい重要です。','コミュニケーション, 最後まで, 重要','傾聴の大切さを述べる文。','Good communication is not just speaking well, but listening carefully to the end.','संवादमा राम्रो बोल्नु मात्र होइन, अरूको कुरा ध्यान दिएर सुन्नु पनि उत्तिकै महत्वपूर्ण छ।'],
+      ['N3','季節の食材','旬の野菜や果物は栄養が豊富で、値段も手頃なことが多いです。季節に合わせて食材を選ぶと毎日の料理が楽しくなります。','旬, 栄養, 手頃','日本の食文化「旬」の紹介。','Seasonal produce is nutritious and affordable, making daily cooking more enjoyable.','मौसमी तरकारी र फलफूल पोषिलो र सस्तो हुन्छ, जसले खाना पकाउन रमाइलो बनाउँछ।'],
+      ['N3','小さな目標を立てる','大きな目標を一度に達成するのは大変ですが、小さな目標に分けて一歩ずつ進めば、やる気を保ちながら続けられます。','達成, 一歩ずつ, やる気','モチベーション維持のコツ。','Breaking big goals into small steps helps maintain motivation over time.','ठूलो लक्ष्यलाई साना भागमा बाँडेर अघि बढ्दा उत्साह कायम रहन्छ।'],
+      // N2 (61-80)
+      ['N2','異文化コミュニケーション','グローバル化が進むにしたがって、異なる文化背景を持つ人々と協力する場面が増えている。言葉の正確さばかりか、相手の価値観を把握し尊重する姿勢が不可欠である。','背景, 価値観, 不可欠','国際社会での協働に関するN2論説文。','As globalization grows, respecting others\' values is just as indispensable as language accuracy.','विश्वव्यापीकरणसँगै भाषा मात्र होइन, अरूको सांस्कृतिक मूल्यमान्यता बुझ्नु अपरिहार्य छ।'],
+      ['N2','業務改善の成果','我が社ではアンケート結果をもとに、業務プロセスの改善を実施した。当初は戸惑う声もあったにもかかわらず、現在では会議が円滑に進み顕著な成果が出ている。','実施, 円滑, 顕著','ビジネス改善事例の報告文。','Workflow improvements based on survey data overcame initial hesitation and yielded clear results.','सर्वेक्षणको आधारमा गरिएको सुधारले सुरुमा अलमल भए पनि अहिले स्पष्ट नतिजा दिएको छ।'],
+      ['N2','AIと人間の役割','人工知能の発達に伴って、定型的な作業の多くが自動化されつつある。今後は人間にしかできない創造的な発想や共感力が一層重視されるだろう。','自動化, 創造的, 共感力','テクノロジーと将来の働き方。','As AI automates routine tasks, uniquely human creativity and empathy will matter even more.','एआईले नियमित काम गर्दा भविष्यमा मानवको सिर्जनशीलता र सहानुभूतिको महत्व अझ बढ्नेछ।'],
+      ['N2','少子高齢化の課題','日本社会において少子高齢化は深刻な課題となっている。労働力不足を補うため、デジタル技術の活用や外国人材の受け入れ拡大が検討されている。','少子高齢化, 補う, 検討','現代日本の社会構造に関する文。','To offset labor shortages from an aging society, digital tools and global talent are being expanded.','वृद्ध जनसंख्या बढ्दै जाँदा श्रम अभाव पूर्ति गर्न प्रविधि र विदेशी जनशक्ति विस्तार गरिँदैछ।'],
+      ['N2','情報の信頼性','SNSの普及により誰でも瞬時に情報を発信できるようになった。しかし根拠のない噂も広まりやすいため、複数の情報源を比較して真偽を確かめるべきだ。','発信, 根拠, 真偽','メディアリテラシーの重要性。','Since unverified rumors spread fast on SNS, always compare multiple sources to check facts.','सामाजिक सञ्जालमा हल्ला छिटो फैलिने भएकाले धेरै स्रोत जाँचेर मात्र विश्वास गर्नुपर्छ।'],
+      ['N2','持続可能な社会','経済発展を追求するばかりか、次世代のために地球環境を維持していくことが求められている。再生可能エネルギーの導入促進はその重要な一歩だ。','持続可能, 維持, 促進','環境と経済の両立を説く文。','Beyond economic growth, preserving the planet via renewable energy is vital for future generations.','आर्थिक विकाससँगै भावी पुस्ताका लागि नवीकरणीय ऊर्जा र वातावरण संरक्षण आवश्यक छ।'],
+      ['N2','地方創生の取り組み','大都市への人口集中が進む一方で、地域の魅力を再発見し観光客や移住者を呼び込む取り組みが全国各地で展開されている。','人口集中, 移住者, 展開','地域活性化に関する記事調の文。','While cities grow crowded, local regions are revitalizing by attracting tourists and new residents.','शहरमा भीड बढे पनि स्थानीय क्षेत्रहरूले पर्यटन र आकर्षण बढाएर विकास गरिरहेका छन्।'],
+      ['N2','失敗を恐れない組織','革新的なアイデアを生み出すには、社員が失敗を恐れずに挑戦できる環境づくりが欠かせない。ミスを責めるのではなく、学びの機会として捉える姿勢が大切だ。','革新的, 欠かせない, 捉える','企業文化とイノベーション。','Innovation requires a safe culture where mistakes are treated as learning opportunities.','नयाँ विचारका लागि गल्तीलाई सिकाइको अवसर मान्ने सुरक्षित कार्यवातावरण आवश्यक छ।'],
+      ['N2','読書習慣と語彙力','電子書籍の登場により、場所を問わず手軽に読書できるようになった。多様な分野の本に触れることは、専門知識だけでなく豊かな語彙力を養うことにつながる。','電子書籍, 多様, 養う','読書と知識の広がりについての文。','E-books make reading accessible anywhere, nurturing both expertise and rich vocabulary.','ई-बुकले जहाँ पनि पढ्न सजिलो बनाएको छ र यसले ज्ञानसँगै शब्दभण्डार बढाउँछ।'],
+      ['N2','ワークライフバランス','長時間労働を見直し、仕事と私生活の調和を図る企業が増えている。十分な休息を取ることで、結果的に業務の効率や質も向上する傾向がある。','調和, 効率, 傾向','働き方改革のメリットを述べる文。','Balancing work and personal life through proper rest tends to boost both efficiency and quality.','काम र व्यक्तिगत जीवनको सन्तुलनले अन्ततः कामको गुणस्तर र दक्षता बढाउँछ।'],
+      ['N2','伝統工芸の継承','職人の高齢化に伴い、伝統工芸の後継者不足が懸念されている。現代の生活様式に合った新商品を開発するなど、伝統と革新を両立させる工夫が必要だ。','後継者, 懸念, 両立','文化継承の課題と解決策。','Facing a shortage of artisans, traditional crafts must blend heritage with modern product design.','परम्परागत सीप जोगाउन आधुनिक जीवनशैली सुहाउँदो नयाँ उत्पादन विकास गर्नु आवश्यक छ।'],
+      ['N2','防災訓練の意義','災害はいつ発生するか予測できないため、日頃からの備えが極めて重要だ。地域ぐるみで防災訓練を実施することで、緊急時にも冷静に対応できるようになる。','予測, 極めて, 冷静','地域防災の重要性を説く文。','Community disaster drills build the preparedness needed to respond calmly in emergencies.','विपद्को पूर्वानुमान नहुने भएकाले नियमित अभ्यासले आपतकालीन अवस्थामा शान्त रहन मद्दत गर्छ।'],
+      ['N2','生涯学習の広がり','学校を卒業した後も、新しいスキルや教養を学び続ける「生涯学習」への関心が高まっている。変化の激しい時代に対応するには学び直しが不可欠だ。','生涯学習, 教養, 学び直し','リスキリングと継続学習の文。','Lifelong learning and reskilling are increasingly vital to adapt to a rapidly changing era.','बदलिँदो समय अनुसार अघि बढ्न जीवनभर नयाँ सीप सिक्दै जानु अपरिहार्य छ।'],
+      ['N2','食品ロスの削減','まだ食べられるのに捨てられてしまう食品ロスは世界的な問題である。買いすぎを防ぎ、食材を無駄なく使い切る意識が一人ひとりに求められている。','食品ロス, 削減, 意識','日常からできる社会課題の解決。','Reducing global food waste starts with each person avoiding overbuying and using ingredients fully.','खाना खेर जान नदिन आवश्यकता अनुसार मात्र किन्ने र सदुपयोग गर्ने चेतना आवश्यक छ।'],
+      ['N2','オンライン教育の可能性','オンライン授業の普及により、地理的な制約を超えて質の高い教育を受けられるようになった。対面授業と組み合わせることでさらなる学習効果が期待できる。','制約, 対面, 効果','教育のデジタル化についての文。','Online classes overcome geographic limits and work best when blended with in-person learning.','अनलाइन शिक्षाले दूरीको बाधा हटाएको छ र प्रत्यक्ष कक्षासँग मिसाउँदा अझ प्रभावकारी हुन्छ।'],
+      ['N2','顧客満足度の向上','どれほど優れた商品であっても、アフターサービスが不十分であれば信頼を失いかねない。顧客の声に真摯に耳を傾け、迅速に改善する姿勢が求められる。','信頼, 真摯, 迅速','ビジネスマネジメントの基本。','Even great products lose trust without solid after-service; listening to customers is key.','उत्कृष्ट उत्पादन भए पनि ग्राहक सेवा र सुझावको सम्मान बिना विश्वास टिक्दैन।'],
+      ['N2','健康寿命を延ばす','平均寿命が延びる中、自立して元気に暮らせる「健康寿命」への注目が高まっている。適度な運動とバランスの取れた食事、そして社会とのつながりが鍵となる。','健康寿命, 自立, つながり','健康と社会参加についての文。','Extending healthy lifespan relies on moderate exercise, balanced diet, and social connection.','स्वस्थ दीर्घायुका लागि व्यायाम, सन्तुलित आहार र सामाजिक सम्बन्ध मुख्य आधार हुन्।'],
+      ['N2','都市の緑化計画','ヒートアイランド現象を緩和するため、ビルの屋上緑化や公園の整備が進められている。都市に自然を取り戻すことは、景観の向上だけでなく住民の癒やしにもなる。','緩和, 整備, 癒やし','都市環境改善の取り組み。','Urban greening eases heat islands while beautifying cities and refreshing residents.','शहरमा हरियाली बढाउँदा तापक्रम घट्नुका साथै बासिन्दालाई मानसिक शान्ति मिल्छ।'],
+      ['N2','多言語対応の広がり','訪日外国人の増加に伴い、駅や病院での多言語案内が充実しつつある。誰もが安心して移動し生活できる環境を整えることは、開かれた社会の証である。','訪日, 多言語, 証','共生社会に向けたインフラ整備。','Multilingual signs at stations and hospitals create a safer, more open society for everyone.','स्टेशन र अस्पतालमा बहुभाषिक सेवाले सबैका लागि सुरक्षित र खुला समाज निर्माण गर्छ।'],
+      ['N2','チームワークの本質','優れたチームとは、全員が同じ意見を持つ集団ではない。多様な視点を出し合い、建設的な議論を通じて最善の結論を導き出せる集団こそが強いのである。','本質, 建設的, 導き出す','組織論に関するN2締めくくり文。','A strong team does not think identically; it uses diverse viewpoints and constructive debate.','बलियो टोलीमा फरक विचारको सम्मान र रचनात्मक छलफलबाट उत्कृष्ट निष्कर्ष निकालिन्छ।'],
+      // N1 (81-100)
+      ['N1','伝統と革新の調和','京都ならではの伝統工芸は、長年にわたり緻密な技術を培ってきた。しかし現代の需要に応えるには、従来の枠組みを堅持するのみならず、時代に即した刷新も看過できない。','緻密, 培う, 堅持, 刷新','伝統文化の存続に関するN1論説。','Kyoto crafts must balance preserving meticulous traditions with timely modern renewal.','परम्परागत कला जोगाउन पुरानो सीपको रक्षासँगै समय अनुसारको नवीकरण पनि अनिवार्य छ।'],
+      ['N1','情報社会と批判的思考','膨大な情報が瞬時に拡散する現代ともなると、表面的な言説を鵜呑みにすることは危険極まりない。根拠を見極め多角的に本質を捉える力を涵養すべきである。','膨大, 鵜呑み, 涵養','情報リテラシーを問うN1評論文。','In an age of instant information, we must verify evidence and cultivate critical thinking.','सूचना तुरुन्त फैलिने युगमा प्रमाण जाँचेर आलोचनात्मक सोच विकास गर्नु अपरिहार्य छ।'],
+      ['N1','科学技術と倫理','生命科学やAIの飛躍的な進歩は人類に計り知れない恩恵をもたらした。その反面、倫理的な枠組みの整備が追いつかなければ、深刻な社会的齟齬を惹起しかねない。','飛躍的, 恩恵, 齟齬, 惹起','科学の発展と倫理的課題。','Rapid advances in AI and bioscience bring huge benefits, yet require ethics to prevent social rifts.','विज्ञानको तीव्र विकासले फाइदा दिए पनि नैतिक नियम बिना सामाजिक असंगति निम्तिन सक्छ।'],
+      ['N1','言葉と世界観','言語とは単なる意思疎通の道具にとどまらず、人々の思考様式や世界観を規定する枠組みでもある。他言語を学ぶことは、既成概念を覆す新たな視点を得る営みと言えよう。','規定, 既成概念, 覆す','言語哲学的な視点の短文。','Language shapes how we view the world; learning another tongue overturns fixed assumptions.','भाषा केवल संवादको माध्यम होइन, नयाँ भाषा सिक्दा संसार हेर्ने नयाँ दृष्टिकोण प्राप्त हुन्छ।'],
+      ['N1','リーダーシップの再定義','不確実性が極まる現代社会にあって、従来のトップダウン型の指導力は限界を迎えつつある。多様な個性を束ね、組織全体の創造性を引き出す柔軟な姿勢が求められる。','不確実性, 限界, 束ねる','現代的リーダー像の考察。','In an uncertain era, top-down leadership is fading in favor of flexible, inclusive guidance.','अनिश्चित आधुनिक युगमा कठोर आदेशभन्दा सबैको सिर्जनशीलता जोड्ने लचिलो नेतृत्व आवश्यक छ।'],
+      ['N1','都市と自然の共生','近代化の名のもとに自然を徹底的に管理してきた結果、生態系の均衡が崩れつつある。自然を征服の対象と見なす発想を改め、共生への抜本的な転換を図るべき時だ。','生態系, 均衡, 抜本的','環境思想に関する論説文。','Over-managing nature disrupted ecosystems; we need a fundamental shift toward coexistence.','प्रकृतिमाथि नियन्त्रण गर्दा सन्तुलन बिग्रिएको छ, अब सहअस्तित्वतर्फ आमूल परिवर्तन आवश्यक छ।'],
+      ['N1','専門分化と俯瞰力','学問や業務の専門分化が進むにつれ、細部には精通していても全体像を見失う傾向が強まっている。領域を横断し、物事を俯瞰して捉える統合的な知性が不可欠である。','専門分化, 精通, 俯瞰','現代の知のあり方を論じる文。','As fields hyper-specialize, we need cross-disciplinary intellect to see the bigger picture.','विशेषज्ञता बढेसँगै साना भागमा मात्र नअल्झी समग्र चित्र देख्ने क्षमता अपरिहार्य भएको छ।'],
+      ['N1','歴史から学ぶ意義','過去を検証する営みは、単なる懐古趣味ではない。先人が直面した危機と選択の軌跡を辿ることで、現代の閉塞感を打開する重要な示唆を得ることができるのである。','検証, 軌跡, 打開, 示唆','歴史認識の重要性を説く文。','Examining history is not nostalgia; studying past choices offers vital hints to solve today\'s impasses.','इतिहासको अध्ययन केवल पुरानो सम्झना होइन, वर्तमानका समस्या समाधान गर्ने मार्गदर्शक हो।'],
+      ['N1','効率化の落とし穴','あらゆる場面で効率化と時短が礼賛される現代だが、一見無駄に思える試行錯誤や余白の時間こそが、人間の感性を豊かにし独創的な発想を醸成する土壌となる。','礼賛, 試行錯誤, 醸成','効率至上主義への批判的考察。','While efficiency is praised, seemingly idle time and trial-and-error foster true originality.','हरेक कुरामा गति खोजिने युगमा पनि फुर्सद र प्रयोगको समयले नै मौलिक सिर्जना जन्माउँछ।'],
+      ['N1','信頼の構築と維持','信頼関係は一朝一夕に築けるものではなく、日々の誠実な積み重ねによってようやく形を成す。にもかかわらず、たった一度の不誠実な対応で容易に瓦解してしまうものだ。','一朝一夕, 誠実, 瓦解','人間関係と信用の本質。','Trust takes years of steady sincerity to build, yet can collapse instantly from one dishonest act.','विश्वास वर्षौंको इमानदारीले बन्छ, तर एउटै बेइमानीले क्षणभरमै भत्किन सक्छ।'],
+      ['N1','芸術の社会的役割','経済的な利益に直結しないという理由で文化芸術への支援が軽視されがちだ。しかし芸術は社会の分断を癒やし、人間の尊厳を問い直す普遍的な価値を内包している。','直結, 尊厳, 普遍的, 内包','文化芸術の意義を論じる文。','Art may not yield instant profit, yet it heals divisions and affirms universal human dignity.','कला तत्काल नाफासँग नजोडिए पनि यसले समाज जोड्ने र मानवीय मर्यादा जगाउने काम गर्छ।'],
+      ['N1','教育の本質','知識の暗記量を競う従来の教育は、情報端末が瞬時に答えを示す時代にはそぐわない。自ら問いを立て、他者と協働しながら未知の課題を解決する力の育成が急務である。','そぐわない, 未知, 急務','次世代教育の方向性を示す文。','Rote memorization no longer fits the digital age; cultivating inquiry and collaboration is urgent.','रट्ने शिक्षाभन्दा आफैं प्रश्न गर्ने र सहकार्यमा समस्या समाधान गर्ने शिक्षा आजको आवश्यकता हो।'],
+      ['N1','リスクと挑戦','完璧な安全が保証されるまで行動を先送りしていては、好機を逸するばかりだ。想定し得るリスクを緻密に精査した上で、果敢に一歩を踏み出す決断力が成功を左右する。','逸する, 精査, 果敢','意思決定とリスク管理の考察。','Waiting for total safety misses opportunities; success requires carefully weighing risks and acting boldly.','पूर्ण सुरक्षाको प्रतीक्षा गर्दा अवसर गुम्छ, जोखिम जाँचेर साहसी कदम चाल्नु नै सफलताको आधार हो।'],
+      ['N1','沈黙の意味','言葉が溢れる現代において、あえて語らない「沈黙」の価値が見直されている。相手の発言を遮らず静かに受け止める間合いこそが、深い相互理解を促すのである。','溢れる, 間合い, 促す','日本的なコミュニケーション美学。','In a noisy world, intentional silence and pauses create space for deep mutual understanding.','धेरै बोलिने आजको युगमा शान्त भई अरूको कुरा सुन्ने मौनताले गहिरो समझदारी बढाउँछ।'],
+      ['N1','制度と運用の乖離','どれほど崇高な理念を掲げた制度であっても、現場の実態と乖離していれば形骸化を免れない。運用状況を継続的に検証し、柔軟に修正を加える仕組みが不可欠である。','崇高, 乖離, 形骸化','組織制度の運用に関する論説。','Even noble systems become hollow if detached from reality; continuous review and adaptation are vital.','जतिसुकै राम्रो नियम भए पनि व्यवहारसँग मेल नखाए निष्प्रभावी हुन्छ, त्यसैले निरन्तर सुधार चाहिन्छ।'],
+      ['N1','多様性と合意形成','多様な価値観が交錯する社会では、全員が完全に納得する合意を得ることは容易ではない。だからこそ対立を恐れず、透明性の高い議論を粘り強く続ける姿勢が尊い。','交錯, 透明性, 粘り強く','民主的合意形成のあり方。','In a diverse society, full consensus is rare, making patient, transparent dialogue all the more precious.','विविध समाजमा सबैको एकमत गाह्रो हुन्छ, त्यसैले पारदर्शी र धैर्यपूर्ण संवादको महत्व उच्च छ।'],
+      ['N1','技術の継承と暗黙知','マニュアル化できる知識は容易に伝達できるが、熟練者の身体に宿る「暗黙知」は言葉だけでは伝えきれない。現場での共同作業を通じて体感的に受け継ぐ工夫が求められる。','熟練者, 暗黙知, 体感','技能継承における課題と展望。','Tacit knowledge held by master artisans cannot be fully written down; it must be passed on through shared practice.','अनुभवी शिल्पीको सूक्ष्म सीप किताबमा मात्र लेखिँदैन, सँगै काम गरेर अनुभवबाटै हस्तान्तरण हुन्छ।'],
+      ['N1','長期的な視点','目先の利益や短期的な評価にとらわれるあまり、本質的な価値の創造が後回しにされがちだ。十年先、二十年先を見据えた揺るぎない理念こそが、持続的な発展を支える。','目先, 揺るぎない, 持続的','長期経営・人生観に関する文。','Fixating on short-term gains sidelines true value; unwavering long-term vision sustains real growth.','तत्कालको फाइदामा मात्र अल्झिँदा दीर्घकालीन विकास रोकिन्छ, दूरदर्शी सोच नै दिगो प्रगतिको आधार हो।'],
+      ['N1','他者への想像力','自らの経験の範囲内だけで物事を判断していると、知らず知らずのうちに他者を傷つけかねない。異なる境遇にある人々の痛みに思いを馳せる想像力こそが、品格の源泉である。','境遇, 思いを馳せる, 源泉','人間的成熟と共感についての文。','Judging only by personal experience can hurt others; imagining others\' circumstances is the source of grace.','आफ्नै अनुभवले मात्र अरूलाई नाप्दा अन्याय हुन सक्छ, अरूको पीडा बुझ्ने संवेदनशीलता नै महानता हो।'],
+      ['N1','学びの終わりなき旅','語学の習得に完成という終着点は存在しない。未知の表現に出会うたび自らの未熟さを知ると同時に、世界がまた一歩広がる喜びを味わえることこそ、学びの醍醐味である。','終着点, 未熟, 醍醐味','N1・全100セットの締めくくり。','Language learning has no finish line; every new expression reveals how much more the world can open up.','भाषा सिकाइको कुनै अन्तिम बिन्दु हुँदैन, हरेक नयाँ शब्दले संसारलाई अझ फराकिलो बनाउँछ।']
+    ];
+
+    // =========================================================================
+    // 6. RENDERING LOGIC
+    // =========================================================================
+    function getLocalizedDef(ja, en, ne) {
+      if (currentLang === 'ja') return ja;
+      if (currentLang === 'ne') return ne;
+      return en;
+    }
+
+    function updateProgressUI() {
+      const kCount = Object.keys(progress.kana).length;
+      const vCount = Object.keys(progress.vocab).length;
+      const gCount = Object.keys(progress.gram).length;
+      const rCount = Object.keys(progress.read).length;
+
+      document.getElementById('progKanaText').textContent = `${kCount} / 208`;
+      document.getElementById('progKanaBar').style.width = `${Math.min(100, (kCount / 208) * 100)}%`;
+
+      document.getElementById('progVocabText').textContent = `${vCount} / 100`;
+      document.getElementById('progVocabBar').style.width = `${vCount}%`;
+
+      document.getElementById('progGramText').textContent = `${gCount} / 100`;
+      document.getElementById('progGramBar').style.width = `${gCount}%`;
+
+      document.getElementById('progReadText').textContent = `${rCount} / 100`;
+      document.getElementById('progReadBar').style.width = `${rCount}%`;
+    }
+
+    // --- KANA ---
+    let kanaMode = 'hira', kanaCat = 'seion';
+    function renderKana() {
+      const grid = document.getElementById('kanaGrid');
+      const data = kanaCat === 'seion' ? KANA_SEION : (kanaCat === 'dakuon' ? KANA_DAKUON : KANA_YOON);
+      grid.className = 'kana-grid' + (kanaCat === 'yoon' ? ' cols-3' : '');
+      grid.innerHTML = '';
+      data.forEach(item => {
+        if (!item[0]) { grid.innerHTML += '<div class="kana-empty"></div>'; return; }
+        const ch = kanaMode === 'hira' ? item[0] : item[1];
+        const key = `${kanaMode}_${ch}`;
+        const btn = document.createElement('button');
+        btn.className = 'kana-cell' + (progress.kana[key] ? ' tapped' : '');
+        btn.innerHTML = `<span class="ch">${ch}</span><span class="rm">${item[2]}</span>`;
+        btn.onclick = () => {
+          speakJP(ch);
+          if (!progress.kana[key]) {
+            progress.kana[key] = 1;
+            btn.classList.add('tapped');
+            saveProgress();
+          }
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    document.getElementById('btnHira').onclick = () => {
+      kanaMode = 'hira';
+      document.getElementById('btnHira').classList.add('active');
+      document.getElementById('btnKata').classList.remove('active');
+      renderKana();
+    };
+    document.getElementById('btnKata').onclick = () => {
+      kanaMode = 'kata';
+      document.getElementById('btnKata').classList.add('active');
+      document.getElementById('btnHira').classList.remove('active');
+      renderKana();
+    };
+    document.querySelectorAll('#kanaCatStrip .set-pill').forEach(btn => {
+      btn.onclick = () => {
+        kanaCat = btn.dataset.kcat;
+        document.querySelectorAll('#kanaCatStrip .set-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderKana();
+      };
+    });
+
+    // --- SET STRIP BUILDER (全セット + セット1..10) ---
+    function buildSetStrip(containerId, activeSet, onSelect) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = '';
+      const allBtn = document.createElement('button');
+      allBtn.className = 'set-pill' + (activeSet === 0 ? ' active' : '');
+      allBtn.textContent = t('setAll');
+      allBtn.onclick = () => onSelect(0);
+      el.appendChild(allBtn);
+
+      for (let s = 1; s <= 10; s++) {
+        const b = document.createElement('button');
+        b.className = 'set-pill' + (activeSet === s ? ' active' : '');
+        b.textContent = `セット${s}`;
+        b.onclick = () => onSelect(s);
+        el.appendChild(b);
+      }
+    }
+
+    // --- VOCABULARY (100) ---
+    function renderVocab() {
+      buildSetStrip('vocabSetStrip', vocabSet, s => { vocabSet = s; renderVocab(); });
+      const q = document.getElementById('vocabSearch').value.trim().toLowerCase();
+      const grid = document.getElementById('vocabGrid');
+      grid.innerHTML = '';
+
+      VOCAB_DATA.forEach((v, idx) => {
+        const num = idx + 1;
+        const setNum = Math.ceil(num / 10);
+        if (currentLevel !== 'ALL' && v[0] !== currentLevel) return;
+        if (vocabSet !== 0 && setNum !== vocabSet) return;
+        const def = getLocalizedDef(v[4], v[5], v[6]);
+        if (q && !(v[1].includes(q) || v[2].includes(q) || v[3].toLowerCase().includes(q) || def.toLowerCase().includes(q) || v[5].toLowerCase().includes(q))) return;
+
+        const isDone = !!progress.vocab[num];
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <div>
+              <div style="display:flex; gap:5px; align-items:center; margin-bottom:4px;">
+                <span class="badge badge-num">#${String(num).padStart(3,'0')} • セット${setNum}</span>
+                <span class="badge badge-${v[0]}">${v[0]}</span>
+              </div>
+              <div class="vocab-word">${v[1]}</div>
+              <div class="vocab-reading">${v[2]} • <span>${v[3]}</span></div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-soft v-play" style="padding:6px 10px;" title="発音">🔊</button>
+              <button class="btn btn-done ${isDone ? 'is-done' : ''} v-done" style="padding:6px 10px;">${isDone ? '✓ ' : ''}${t('learned')}</button>
+            </div>
+          </div>
+          <div class="vocab-meaning">${def}</div>
+          <div class="vocab-ex">
+            <span>📝 ${v[7]}</span>
+            <button class="btn btn-secondary ex-play" style="padding:4px 8px; min-height:32px;">🔊</button>
+          </div>
+        `;
+        card.querySelector('.v-play').onclick = () => speakJP(v[1]);
+        card.querySelector('.ex-play').onclick = () => speakJP(v[7]);
+        card.querySelector('.v-done').onclick = () => {
+          if (progress.vocab[num]) delete progress.vocab[num]; else progress.vocab[num] = 1;
+          saveProgress();
+          renderVocab();
+        };
+        grid.appendChild(card);
+      });
+    }
+    document.getElementById('vocabSearch').addEventListener('input', renderVocab);
+
+    // --- GRAMMAR (100) ---
+    function renderGrammar() {
+      buildSetStrip('gramSetStrip', gramSet, s => { gramSet = s; renderGrammar(); });
+      const q = document.getElementById('gramSearch').value.trim().toLowerCase();
+      const grid = document.getElementById('grammarGrid');
+      grid.innerHTML = '';
+
+      GRAMMAR_DATA.forEach((g, idx) => {
+        const num = idx + 1;
+        const setNum = Math.ceil(num / 10);
+        if (currentLevel !== 'ALL' && g[0] !== currentLevel) return;
+        if (gramSet !== 0 && setNum !== gramSet) return;
+        const desc = getLocalizedDef(g[3], g[4], g[5]);
+        if (q && !(g[1].toLowerCase().includes(q) || g[2].includes(q) || desc.toLowerCase().includes(q) || g[6].includes(q))) return;
+
+        const isDone = !!progress.gram[num];
+        const card = document.createElement('div');
+        card.className = 'card gram-card';
+        card.innerHTML = `
+          <button class="gram-head">
+            <div style="min-width:0;">
+              <div style="display:flex; gap:5px; align-items:center; margin-bottom:4px;">
+                <span class="badge badge-num">#${String(num).padStart(3,'0')} • セット${setNum}</span>
+                <span class="badge badge-${g[0]}">${g[0]}</span>
+                ${isDone ? '<span class="badge" style="background:var(--emerald-soft);color:var(--emerald);">✓</span>' : ''}
+              </div>
+              <div style="font-size:1rem; font-weight:700; color:var(--sakura);">${g[1]}</div>
+            </div>
+            <span class="gram-arrow">▼</span>
+          </button>
+          <div class="gram-body">
+            <div style="margin:10px 0 6px;"><span class="badge" style="background:var(--indigo-soft); color:var(--indigo); font-size:0.75rem;">接続: ${g[2]}</span></div>
+            <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:10px;">${desc}</p>
+            <div class="vocab-ex" style="margin-bottom:10px;">
+              <span style="font-weight:600; color:var(--text);">💬 ${g[6]}</span>
+              <button class="btn btn-secondary g-play" style="padding:4px 9px; min-height:34px;">🔊</button>
+            </div>
+            <button class="btn btn-done ${isDone ? 'is-done' : ''} g-done" style="width:100%;">${isDone ? '✓ ' : ''}${t('learned')}</button>
+          </div>
+        `;
+        card.querySelector('.gram-head').onclick = () => card.classList.toggle('open');
+        card.querySelector('.g-play').onclick = () => speakJP(g[6]);
+        card.querySelector('.g-done').onclick = () => {
+          if (progress.gram[num]) delete progress.gram[num]; else progress.gram[num] = 1;
+          saveProgress();
+          renderGrammar();
+        };
+        grid.appendChild(card);
+      });
+    }
+    document.getElementById('gramSearch').addEventListener('input', renderGrammar);
+
+    // --- READING (100) ---
+    document.getElementById('speedToggleBtn').onclick = () => {
+      readRate = readRate === 1.0 ? 0.72 : 1.0;
+      document.getElementById('speedToggleBtn').textContent = readRate === 1.0 ? '速度: ふつう' : '速度: ゆっくり';
+      showToast(readRate === 1.0 ? '再生速度: ふつう (1.0x)' : '再生速度: ゆっくり (0.72x)');
+    };
+
+    function renderReading() {
+      buildSetStrip('readSetStrip', readSet, s => { readSet = s; renderReading(); });
+      const q = document.getElementById('readSearch').value.trim().toLowerCase();
+      const list = document.getElementById('readingList');
+      list.innerHTML = '';
+
+      READING_DATA.forEach((r, idx) => {
+        const num = idx + 1;
+        const setNum = Math.ceil(num / 10);
+        if (currentLevel !== 'ALL' && r[0] !== currentLevel) return;
+        if (readSet !== 0 && setNum !== readSet) return;
+        const note = getLocalizedDef(r[4], r[5], r[6]);
+        if (q && !(r[1].includes(q) || r[2].includes(q) || r[3].includes(q) || note.toLowerCase().includes(q))) return;
+
+        const isDone = !!progress.read[num];
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              <span class="badge badge-num">#${String(num).padStart(3,'0')} • セット${setNum}</span>
+              <span class="badge badge-${r[0]}">${r[0]}</span>
+              <h3 style="font-size:1.02rem; font-weight:700;">${r[1]}</h3>
+            </div>
+            <button class="btn btn-done ${isDone ? 'is-done' : ''} r-done" style="padding:5px 11px; min-height:34px;">${isDone ? '✓ ' : ''}${t('readDone')}</button>
+          </div>
+
+          <div class="reading-passage">${r[2]}</div>
+
+          <div class="reading-chips">
+            ${r[3].split(',').map(w => `<span class="word-chip">${w.trim()}</span>`).join('')}
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+            <button class="btn btn-primary r-play">🔊 ${t('listen')}</button>
+            <button class="btn btn-secondary r-stop">⏹️ ${t('stop')}</button>
+            <button class="btn btn-soft r-note-btn">💡 ${t('showNote')}</button>
+          </div>
+          <div class="reading-note">${note}</div>
+        `;
+        card.querySelector('.r-play').onclick = () => speakJP(r[2], readRate);
+        card.querySelector('.r-stop').onclick = () => { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); };
+        card.querySelector('.r-note-btn').onclick = () => card.querySelector('.reading-note').classList.toggle('show');
+        card.querySelector('.r-done').onclick = () => {
+          if (progress.read[num]) delete progress.read[num]; else progress.read[num] = 1;
+          saveProgress();
+          renderReading();
+        };
+        list.appendChild(card);
+      });
+    }
+    document.getElementById('readSearch').addEventListener('input', renderReading);
+
+    // =========================================================================
+    // 7. NAVIGATION, LEVEL & LANGUAGE EVENTS
+    // =========================================================================
+    function switchTab(tabName) {
+      document.querySelectorAll('#bottomNav .nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById(`sec-${tabName}`);
+      if (target) target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('#bottomNav .nav-btn').forEach(btn => {
+      btn.onclick = () => switchTab(btn.dataset.tab);
+    });
+
+    document.querySelectorAll('#jlptBar .jlpt-btn').forEach(btn => {
+      btn.onclick = () => {
+        currentLevel = btn.dataset.level;
+        document.querySelectorAll('#jlptBar .jlpt-btn').forEach(b => b.className = 'jlpt-btn');
+        btn.classList.add(`active-${currentLevel}`);
+        renderVocab();
+        renderGrammar();
+        renderReading();
+        showToast(currentLevel === 'ALL' ? t('lvlAll') : `JLPT ${currentLevel}`);
+      };
+    });
+
+    function applyLanguage() {
+      document.documentElement.lang = currentLang;
+      document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.getAttribute('data-i18n')); });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { el.placeholder = t(el.getAttribute('data-i18n-placeholder')); });
+      renderVocab();
+      renderGrammar();
+      renderReading();
+    }
+
+    document.getElementById('langSelect').addEventListener('change', e => {
+      currentLang = e.target.value;
+      applyLanguage();
+      showToast(e.target.options[e.target.selectedIndex].text);
+    });
+
+    window.addEventListener('load', () => {
+      document.getElementById('langSelect').value = 'ja';
+      updateProgressUI();
+      renderKana();
+      applyLanguage();
+    });
+  </script>
+</body>
+</html>
